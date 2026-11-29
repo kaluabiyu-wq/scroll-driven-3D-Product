@@ -18,6 +18,7 @@ import KeyboardNavigation from './ui/KeyboardNavigation/KeyboardNavigation';
 import QualitySettings from './ui/QualitySettings/QualitySettings';
 import { QualityProvider } from './core/preferences/QualityContext';
 import ExperienceErrorBoundary from './ui/ExperienceErrorBoundary';
+import PWAInstallPrompt from './ui/PWAInstallPrompt';
 
 function FullExperience() {
   useSmoothScroll();
@@ -63,6 +64,7 @@ export default function App() {
   return (
     <QualityProvider>
     <VariantProvider>
+      <PWAInstallPrompt />
       {mode === 'full' ? (
         <ExperienceErrorBoundary><FullExperience /></ExperienceErrorBoundary>
       ) : <div id="main-content"><StaticStory /></div>}
