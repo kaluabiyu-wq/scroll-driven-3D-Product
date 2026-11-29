@@ -603,3 +603,32 @@ button:focus-visible, summary:focus-visible {
   .comparison-grid { grid-template-columns: 1fr; }
   .finish-swatch { grid-template-columns: 2rem 1fr auto; }
 }
+
+/* Runtime safety fallback: keep the story accessible if the 3D tree throws. */
+.runtime-fallback {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 5vw;
+  color: var(--text);
+  background: #252c36;
+  text-align: center;
+}
+.runtime-fallback p { margin: 0; }
+.runtime-fallback button {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: .65rem 1rem;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.runtime-fallback button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
