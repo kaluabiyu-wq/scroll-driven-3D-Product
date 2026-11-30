@@ -10,7 +10,8 @@
     "test": "node --experimental-strip-types --test tests/unit/*.test.mjs",
     "check:parts": "node scripts/check-part-names.mjs",
     "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
-    "check": "npm run test && npm run build"
+    "check": "npm run test && npm run check:assets && npm run build",
+    "check:assets": "node scripts/check-asset-budget.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

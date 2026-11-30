@@ -11,6 +11,7 @@ as you scroll, while text chapters fade in and out in step with the scene.
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check + production build into dist/
+npm run check:assets # validate custom GLB file/texture/triangle budgets
 npm run preview    # serve the production build
 npm run test:e2e   # optional browser tests (see below)
 ```
@@ -25,21 +26,6 @@ same part names as the Blender export, so the exploded view works straight away.
 3. Restart `npm run dev`. The console warns about any part name from `src/config/parts.ts`
    that the model does not contain.
 
-## Where to change things
-
-| I want to change...                      | Edit                              |
-|------------------------------------------|-----------------------------------|
-| Text, number of chapters, left/right     | `src/config/chapters.ts`          |
-| Camera path (position and look-at)       | `src/config/camera-path.ts`       |
-| Model turn, field of view, explode timing| `src/config/timeline.ts`          |
-| Which parts explode, how far, how late   | `src/config/parts.ts`             |
-| Mobile quality, GLB switch               | `src/config/quality.ts`           |
-| Colours and type                         | `src/index.css` (`:root` tokens)
-| Product finishes                        | `src/config/variants.ts` and `src/canvas/product/ProceduralHeadphones.tsx`  |
-
-Each chapter declares its exact `start` and `end` progress values in `src/config/chapters.ts`.
-The page allocates 700 viewport-heights to the scrollable story. The final chapter fills
-the remaining viewport at the end, so all seven ranges match the roadmap's 0.00–1.00 timeline.
 
 ## How scroll drives the scene
 
@@ -58,19 +44,7 @@ GSAP animates only the text; `useFrame` animates only the 3D scene.
 - No WebGL, or `prefers-reduced-motion: reduce`: a static page with the same copy (`src/fallback`).
 - Touch or narrow screens: lower pixel ratio, no contact shadow, camera pulls back in portrait.
 
-## Project structure
 
-```
-src/
-  config/       chapters, camera-path, timeline, parts, quality
-  core/         scroll (state, Lenis + ScrollTrigger, active chapter), device detection
-  animation/    pure maths: remap, easing, keyframe sampling, explode amounts
-  canvas/       SceneCanvas, CameraRig, ScrollSync, product/ (model, explode hook)
-  ui/           Story, Header, Loader, ProgressRail, ScrollHint
-  fallback/     StaticStory
-docs/           Blender guide
-source/         keep your .blend file here (not served)
-```
 
 ## Offline and installable experience
 
@@ -83,6 +57,7 @@ The 3D render loop pauses while the browser tab is hidden or the story section i
 - Keep the editable `.blend` source outside `public/` (for example in `source/`).
 - Export a desktop GLB to `public/models/product.glb` and a separate reduced-triangle mobile GLB when available.
 - Validate required node names with `npm run check:parts -- public/models/product.glb`.
+- Validate desktop/mobile file size, embedded texture dimensions and the mobile <=40% triangle target with `npm run check:assets -- public/models/product.glb public/models/product-mobile.glb`. Missing custom assets are skipped while the procedural demo is active.
 - Install the optional optimizer once with `npm i -D @gltf-transform/cli`, then run `node scripts/optimize-model.mjs input.glb output.glb`.
 - Keep model files under the budgets in `docs/performance-budget.md`; do not commit assets without a clear licence.
 
@@ -103,7 +78,7 @@ The story includes a specification summary, keyboard-accessible FAQ, persistent 
 
 ## Continuous integration and release QA
 
-GitHub Actions runs `npm ci`, the unit suite and the production build for pushes and pull requests. Use `docs/qa-release-checklist.md` for the additional real-browser, accessibility, device-performance and deployment checks that cannot be proven by unit tests alone.
+GitHub Actions runs `npm ci`, the unit suite, optional GLB budget checks and the production build for pushes and pull requests. Use `docs/qa-release-checklist.md` for the additional real-browser, accessibility, device-performance and deployment checks that cannot be proven by unit tests alone.
 
 ## Graphics quality control
 
