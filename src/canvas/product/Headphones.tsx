@@ -8,6 +8,7 @@ import { sampleKeys } from '../../animation/math';
 import { scrollState } from '../../core/scroll/scrollState';
 import ProceduralHeadphones from './ProceduralHeadphones';
 import GlbHeadphones from './GlbHeadphones';
+import ModelErrorBoundary from './ModelErrorBoundary';
 import CalloutLayer from '../callouts/CalloutLayer';
 
 /** Turns the whole product with the scroll and adds a slow idle float. */
@@ -25,7 +26,11 @@ export default function Headphones() {
 
   return (
     <group ref={group}>
-      {shouldUseGlb ? <GlbHeadphones url={selectedGlb} /> : <ProceduralHeadphones />}
+      {shouldUseGlb ? (
+        <ModelErrorBoundary fallback={<ProceduralHeadphones />}>
+          <GlbHeadphones url={selectedGlb} />
+        </ModelErrorBoundary>
+      ) : <ProceduralHeadphones />}
       <CalloutLayer />
     </group>
   );

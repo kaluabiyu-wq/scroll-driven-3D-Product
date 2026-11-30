@@ -1,3 +1,5 @@
+import { isDataConstrainedNetwork } from '../core/device/networkHints';
+
 export type QualityTier = 'low' | 'medium' | 'high';
 export type QualityPreference = 'auto' | QualityTier;
 export type Quality = {
@@ -13,7 +15,10 @@ export function getQuality(preference: QualityPreference = 'auto'): Quality {
     (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
   const memory = typeof navigator !== 'undefined' ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory : undefined;
   const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency : undefined;
-  const detectedTier: QualityTier = coarse || (memory !== undefined && memory <= 4) || (cores !== undefined && cores <= 4)
+  const connection = typeof navigator !== 'undefined'
+    ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    : undefined;
+  const detectedTier: QualityTier = coarse || isDataConstrainedNetwork(connection) || (memory !== undefined && memory <= 4) || (cores !== undefined && cores <= 4)
     ? 'low'
     : memory !== undefined && memory <= 8 ? 'medium' : 'high';
   const tier = preference === 'auto' ? detectedTier : preference;

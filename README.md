@@ -112,3 +112,9 @@ Use the on-screen **3D quality** selector to choose Auto, Low, Medium or High. A
 ## Finish comparison
 
 The product details section includes a side-by-side finish comparison. It reads the active finish from the same `VariantContext` used by the 3D model and lets visitors choose a second finish. Shell, accent and cushion colour values come directly from `src/config/variants.ts`; no product specifications or retail claims are invented.
+
+## Model failure recovery
+
+When `VITE_USE_GLB=true`, a missing, corrupt or incompatible GLB falls back to the built-in procedural headphones. This is intentionally isolated from the page-level error boundary so a model asset problem does not disable the rest of the interactive story. Development mode logs the underlying loader error to the console.
+
+Automatic quality also considers browser Data Saver and slow-2G/2G network hints, preferring the Low tier on constrained connections. Visitors can still override Auto with an explicit quality selection.
