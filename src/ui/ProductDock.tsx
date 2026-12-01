@@ -21,18 +21,20 @@ export default function ProductDock({ interactive = true }: { interactive?: bool
       <select id="product-select" value={productId} onChange={(event) => setProductId(event.target.value)}>
         {PRODUCTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select>
+      <img className="product-dock__image" src={product.image} alt={`${product.name} — supplied product photograph`} />
       <h2>{product.name}</h2>
       <p className="product-dock__tagline">{product.tagline}</p>
       <p className="product-dock__description">{product.description}</p>
-      <div className="product-dock__price">{new Intl.NumberFormat('en-US', { style: 'currency', currency: product.currency }).format(product.price)} <small>{product.currency}</small></div>
-      <ColorSwitcher always />
+      <div className="product-dock__price">{product.price === null ? 'Price not provided' : new Intl.NumberFormat('en-US', { style: 'currency', currency: product.currency }).format(product.price)}</div>
+      {product.variants.length > 1 && <ColorSwitcher always />}
       <div className="product-dock__actions">
-        <button type="button" className="product-buy" onClick={() => setBagCount((count) => count + 1)}>Add to bag <span>↗</span></button>
+        <button type="button" className="product-buy" onClick={() => setBagCount((count) => count + 1)}>Add to demo bag <span>↗</span></button>
         {interactive && <button type="button" className={`product-explore${interactionEnabled ? ' is-active' : ''}`} onClick={() => setInteractionEnabled(!interactionEnabled)} aria-pressed={interactionEnabled}>
           {interactionEnabled ? 'Finish exploring' : 'Drag to explore'}
         </button>}
       </div>
-      <p className="product-dock__feedback" aria-live="polite">{bagCount > 0 ? `${bagCount} ${bagCount === 1 ? 'item' : 'items'} in demo bag` : 'Concept collection · demo checkout disabled'}</p>
+      <p className="product-dock__feedback" aria-live="polite">{bagCount > 0 ? `${bagCount} ${bagCount === 1 ? 'item' : 'items'} in demo bag` : 'Demo only · no checkout or payment connected'}</p>
+      {product.modelNote && <p className="product-dock__model-note">{product.modelNote}</p>}
       <ul className="product-specs">{product.specs.map((spec) => <li key={spec}>{spec}</li>)}</ul>
     </aside>
   );

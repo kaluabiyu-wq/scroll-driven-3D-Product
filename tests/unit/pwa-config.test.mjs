@@ -6,7 +6,7 @@ const manifest = JSON.parse(await readFile(new URL('../../public/manifest.webman
 const worker = await readFile(new URL('../../public/sw.js', import.meta.url), 'utf8');
 
 test('PWA manifest has a standalone app identity and root scope', () => {
-  assert.equal(manifest.name, 'Halo H1 — 3D Product Story');
+  assert.equal(manifest.name, 'Product Studio — Real Product Catalogue');
   assert.equal(manifest.start_url, '/');
   assert.equal(manifest.scope, '/');
   assert.equal(manifest.display, 'standalone');
@@ -14,7 +14,8 @@ test('PWA manifest has a standalone app identity and root scope', () => {
 });
 
 test('service worker versions and cleans up its own cache namespace', () => {
-  assert.match(worker, /halo-story-shell-v2/);
+  assert.match(worker, /halo-story-shell-v3/);
+  assert.match(worker, /url\.pathname\.startsWith\('\/products\/'\)/);
   assert.match(worker, /caches\.delete\(key\)/);
   assert.match(worker, /request\.mode === 'navigate'/);
 });

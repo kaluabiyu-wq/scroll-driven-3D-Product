@@ -56,14 +56,22 @@ export default function CatalogModel() {
     if (!root.current) return;
     const p = clamp01((scrollState.current - product.scrollTiming.start) / (product.scrollTiming.end - product.scrollTiming.start));
     root.current.rotation.y = sampleKeys(product.rotationKeys, p);
-    const targetScale = product.scale;
-    const nextScale = MathUtils.damp(root.current.scale.x, targetScale, 7, delta);
+    const nextScale = MathUtils.damp(root.current.scale.x, product.scale, 7, delta);
     root.current.scale.setScalar(nextScale);
     root.current.position.y = Math.sin(clock.elapsedTime * 0.75) * 0.035;
   });
   return (
     <group ref={root}>
-      <LoadedCatalogModel url={modelUrl} />
+      {modelUrl ? (
+        <LoadedCatalogModel url={modelUrl} />
+      ) : (
+        <Html center transform distanceFactor={3.1} position={[0, 0, 0]}>
+          <div className="product-photo-stage">
+            <img src={product.image} alt={`${product.name} product photograph`} />
+            <span>PHOTO PREVIEW · 3D MODEL NOT SUPPLIED</span>
+          </div>
+        </Html>
+      )}
       <ProductHotspots items={product.hotspots} />
     </group>
   );

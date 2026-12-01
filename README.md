@@ -1,9 +1,21 @@
-# Halo H1: scroll-driven 3D product story
+# Product Studio: scroll-driven multi-product catalogue
 
 React + Vite + TypeScript + three + @react-three/fiber + drei + GSAP ScrollTrigger + Lenis.
 
-A fictional pair of headphones turns, changes camera angle and explodes into its parts
-as you scroll, while text chapters fade in and out in step with the scene.
+A collection of eight product references supplied as photographs: headphones, earbuds, speaker, power bank, USB charger, smartwatch, USB drive and USB cables. The existing scroll-driven Three.js/R3F experience, product navigation, loading flow, responsive quality controls and accessibility fallbacks are retained.
+
+The supplied ZIP contains JPG photographs, not 3D model files. The existing GLBs remain lightweight category concept models for earbuds, speaker and smartwatch; they are not scans of the pictured products. Products without matching models use an explicit photo-preview stage. Product prices and technical specifications are left unset unless the owner supplies verified information.
+
+## Product catalogue assets
+
+- Product metadata and story copy: `src/config/products.ts`
+- Supplied product photographs: `public/products/`
+- Existing optional concept GLBs: `public/models/`
+- Catalogue navigation and product information: `src/ui/ProductDock.tsx`
+- 3D/photo preview selection: `src/canvas/product/CatalogModel.tsx`
+
+Add exact product GLBs only when you have the corresponding model files and permission to use them. A single photograph is not sufficient to reconstruct an accurate production-ready 3D model.
+
 
 ## Run it
 
@@ -95,13 +107,13 @@ Install the optional Playwright runner and Chromium with `npm i -D @playwright/t
 ## Notes
 
 - Fonts load from Google Fonts with a system fallback; the story remains readable if the font request is unavailable.
-- Lighting uses built-in Lightformers, so no HDR file is downloaded.
+- The 3D scene uses the bundled local studio environment map at `public/studio.hdr`.
 - A real desktop GLB, separately authored mobile GLB, physical-device profiling, Lighthouse scores and cross-browser QA are still release tasks. The built-in procedural model is used by default.
-- Halo H1 is a fictional concept. The specs and CTA are illustrative; no payment, waitlist or analytics backend is connected.
+- The current catalogue is based on eight owner-supplied product photographs. Price and technical specifications are not inferred from images; no payment, waitlist or analytics backend is connected.
 
 ## Product experience additions
 
-The story includes a specification summary, keyboard-accessible FAQ, persistent finish preference, native share/copy-link control and a contextual Back to top action. These work in both the WebGL experience and static fallback. Exploded-view labels now include animated connector lines and fixed part-anchor dots. The loading indicator exposes its real asset progress as an accessible progressbar. Halo H1 is a fictional showcase product; no checkout or mailing-list service is connected.
+The experience retains the native share/copy-link control, contextual Back to top action, exploded-view labels, connector lines and accessible loading progress. The eight supplied product photos appear in the catalogue and product details. Product prices and unverified technical claims are intentionally omitted.
 
 ## Continuous integration and release QA
 
@@ -111,9 +123,9 @@ GitHub Actions runs `npm ci`, the unit suite, optional GLB budget checks and the
 
 Use the on-screen **3D quality** selector to choose Auto, Low, Medium or High. Auto selects a conservative tier from available device hints; manual choices override the automatic tier. The selection is saved locally. Low reduces pixel ratio and geometry detail and disables shadows/antialiasing; High enables the full desktop quality budget. Changing tiers rebuilds the WebGL renderer so the selected settings take effect consistently.
 
-## Finish comparison
+## Product finishes
 
-The product details section includes a side-by-side finish comparison. It reads the active finish from the same `VariantContext` used by the 3D model and lets visitors choose a second finish. Shell, accent and cushion colour values come directly from `src/config/variants.ts`; no product specifications or retail claims are invented.
+Only the supplied pictured finish is shown. Add finish selectors after verified alternate product photographs or approved model materials are provided.
 
 ## Model failure recovery
 
@@ -122,16 +134,10 @@ When `VITE_USE_GLB=true`, a missing, corrupt or incompatible GLB falls back to t
 Automatic quality also considers browser Data Saver and slow-2G/2G network hints, preferring the Low tier on constrained connections. Visitors can still override Auto with an explicit quality selection.
 
 
-## Multi-product 3D catalogue
+## Real product catalogue
 
-The experience now includes four products: Halo H1 headphones, Aero Buds, Sonora One speaker and Pulse Watch. Product metadata (price, model path, camera position, scroll rotation keys, finishes and hotspot descriptions) lives in `src/config/products.ts`. The three additional catalogue products ship as lightweight GLB assets in `public/models/`.
+The catalogue contains the eight products supplied in `3d products.zip`: headphones, earbuds, speaker, power bank, USB charger, smartwatch, USB drive and USB cables. Original JPEGs are stored in `public/products/`; product names, descriptions, photo paths, camera settings, scroll timing and hotspots are configured in `src/config/products.ts`.
 
-Use the collection panel to switch products, choose a finish, add an item to the local demo bag, or enable drag-to-orbit and zoom. The bag is a front-end demonstration only; no payment or checkout service is connected. Orbit interaction is opt-in so normal page scrolling remains natural. GLB loading uses Drei's `useGLTF` loader (including its Draco support); no new runtime dependency is required.
+The supplied archive contains photographs only, not matching 3D models. The existing headphone procedural geometry and three compact category GLBs (earbuds, speaker and smartwatch) remain illustrative concept previews, not exact scans of the photographed products. The other products use a labelled photo-preview stage until matching GLBs are supplied. Prices are displayed as “Price not provided” because the archive contains no pricing information.
 
-### Product model assets
-
-- `public/models/aero-earbuds.glb`
-- `public/models/sonora-speaker.glb`
-- `public/models/pulse-watch.glb`
-
-These are original low-poly concept assets generated for this demo, not licensed commercial product models. Replace them with approved production models when available, preserving the configured asset paths or updating `src/config/products.ts`. Run `npm run check:assets` after replacing models.
+The local demo-bag counter is not connected to a real cart, checkout or payment provider. No new dependencies are required. The service worker cache was versioned and now caches `/products/` images after they are requested.

@@ -1,5 +1,5 @@
 /* Minimal same-origin app-shell cache. Version this name when the shell changes. */
-const CACHE = 'halo-story-shell-v2';
+const CACHE = 'halo-story-shell-v3';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/studio.hdr'];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Cache-first for built assets; successful responses are added as they are used.
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/models/') || APP_SHELL.includes(url.pathname)) {
+  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/models/') || url.pathname.startsWith('/products/') || APP_SHELL.includes(url.pathname)) {
     event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((response) => {
       if (response.ok) {
         const copy = response.clone();
