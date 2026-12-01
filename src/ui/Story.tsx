@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { chapters } from '../config/chapters';
+import { useProduct } from '../core/preferences/ProductContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
  * The last chapter keeps its text, because the page ends before it can leave.
  */
 export default function Story() {
+  const { product } = useProduct();
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export default function Story() {
   }, []);
 
   return (
-    <div id="story" ref={root} aria-label="Halo H1 product story">
+    <div id="story" ref={root} aria-label={`${product.name} product story`}>
       {chapters.map((c, i) => (
         <section
           key={c.id}
@@ -50,11 +52,11 @@ export default function Story() {
         >
           <div className="chapter-text">
             {c.id === 'intro' ? (
-              <h1 id={`${c.id}-title`}>{c.title}</h1>
+              <h1 id={`${c.id}-title`}>{product.name}</h1>
             ) : (
-              <h2 id={`${c.id}-title`}>{c.title}</h2>
+              <h2 id={`${c.id}-title`}>{product.story[c.id]?.title ?? c.title}</h2>
             )}
-            <p>{c.text}</p>
+            <p>{c.id === 'intro' ? product.description : c.id === 'buy' ? `Explore ${product.name} in your preferred finish.` : (product.story[c.id]?.text ?? c.text)}</p>
             {c.cta && (
               <a className="cta" href="#details">
                 {c.cta}

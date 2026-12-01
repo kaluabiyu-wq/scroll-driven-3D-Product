@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -91,6 +91,8 @@ export function inspectGlb(buffer, tier) {
   return { bytes: buffer.length, triangles, textures, violations };
 }
 
+export const CATALOG_MODEL_DIRECTORY = 'public/models';
+
 async function main() {
   const targets = [
     { tier: 'desktop', file: process.argv[2] ?? 'public/models/product.glb' },
@@ -115,6 +117,23 @@ async function main() {
       else { failed = true; console.error(`${target.tier}: ${error.message}`); }
     }
   }
+  // Validate every shipped catalogue model against the desktop budget as well.
+  try {
+    const catalogFiles = (await readdir(CATALOG_MODEL_DIRECTORY)).filter((name) => name.endsWith('.glb') && !['product.glb', 'product-mobile.glb'].includes(name));
+    for (const name of catalogFiles) {
+      const file = resolve(CATALOG_MODEL_DIRECTORY, name);
+      const report = inspectGlb(await readFile(file), 'desktop');
+      checked += 1;
+      console.log(`catalog ${name}: ${(report.bytes / 1024).toFixed(1)} KiB, ${report.triangles.toLocaleString()} triangles`);
+      for (const violation of report.violations) {
+        failed = true;
+        console.error(`  FAIL: ${violation}`);
+      }
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') { failed = true; console.error(`catalog models: ${error.message}`); }
+  }
+
   if (reports.desktop && reports.mobile) {
     const ratioIssue = validateMobileTriangleRatio(reports.desktop.triangles, reports.mobile.triangles);
     if (ratioIssue) { failed = true; console.error(`  FAIL: ${ratioIssue}`); }

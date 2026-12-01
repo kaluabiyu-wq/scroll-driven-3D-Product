@@ -26,6 +26,21 @@ same part names as the Blender export, so the exploded view works straight away.
 3. Restart `npm run dev`. The console warns about any part name from `src/config/parts.ts`
    that the model does not contain.
 
+## Where to change things
+
+| I want to change...                      | Edit                              |
+|------------------------------------------|-----------------------------------|
+| Text, number of chapters, left/right     | `src/config/chapters.ts`          |
+| Camera path (position and look-at)       | `src/config/camera-path.ts`       |
+| Model turn, field of view, explode timing| `src/config/timeline.ts`          |
+| Which parts explode, how far, how late   | `src/config/parts.ts`             |
+| Mobile quality, GLB switch               | `src/config/quality.ts`           |
+| Colours and type                         | `src/index.css` (`:root` tokens)
+| Product finishes                        | `src/config/variants.ts` and `src/canvas/product/ProceduralHeadphones.tsx`  |
+
+Each chapter declares its exact `start` and `end` progress values in `src/config/chapters.ts`.
+The page allocates 700 viewport-heights to the scrollable story. The final chapter fills
+the remaining viewport at the end, so all seven ranges match the roadmap's 0.00–1.00 timeline.
 
 ## How scroll drives the scene
 
@@ -44,7 +59,19 @@ GSAP animates only the text; `useFrame` animates only the 3D scene.
 - No WebGL, or `prefers-reduced-motion: reduce`: a static page with the same copy (`src/fallback`).
 - Touch or narrow screens: lower pixel ratio, no contact shadow, camera pulls back in portrait.
 
+## Project structure
 
+```
+src/
+  config/       chapters, camera-path, timeline, parts, quality
+  core/         scroll (state, Lenis + ScrollTrigger, active chapter), device detection
+  animation/    pure maths: remap, easing, keyframe sampling, explode amounts
+  canvas/       SceneCanvas, CameraRig, ScrollSync, product/ (model, explode hook)
+  ui/           Story, Header, Loader, ProgressRail, ScrollHint
+  fallback/     StaticStory
+docs/           Blender guide
+source/         keep your .blend file here (not served)
+```
 
 ## Offline and installable experience
 
@@ -93,3 +120,18 @@ The product details section includes a side-by-side finish comparison. It reads 
 When `VITE_USE_GLB=true`, a missing, corrupt or incompatible GLB falls back to the built-in procedural headphones. This is intentionally isolated from the page-level error boundary so a model asset problem does not disable the rest of the interactive story. Development mode logs the underlying loader error to the console.
 
 Automatic quality also considers browser Data Saver and slow-2G/2G network hints, preferring the Low tier on constrained connections. Visitors can still override Auto with an explicit quality selection.
+
+
+## Multi-product 3D catalogue
+
+The experience now includes four products: Halo H1 headphones, Aero Buds, Sonora One speaker and Pulse Watch. Product metadata (price, model path, camera position, scroll rotation keys, finishes and hotspot descriptions) lives in `src/config/products.ts`. The three additional catalogue products ship as lightweight GLB assets in `public/models/`.
+
+Use the collection panel to switch products, choose a finish, add an item to the local demo bag, or enable drag-to-orbit and zoom. The bag is a front-end demonstration only; no payment or checkout service is connected. Orbit interaction is opt-in so normal page scrolling remains natural. GLB loading uses Drei's `useGLTF` loader (including its Draco support); no new runtime dependency is required.
+
+### Product model assets
+
+- `public/models/aero-earbuds.glb`
+- `public/models/sonora-speaker.glb`
+- `public/models/pulse-watch.glb`
+
+These are original low-poly concept assets generated for this demo, not licensed commercial product models. Replace them with approved production models when available, preserving the configured asset paths or updating `src/config/products.ts`. Run `npm run check:assets` after replacing models.

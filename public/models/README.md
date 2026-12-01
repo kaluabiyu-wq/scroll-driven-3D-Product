@@ -1,9 +1,7 @@
-# Models
+# Product models
 
-Put your Blender export here as `product.glb`, then set `VITE_USE_GLB=true`
-in a `.env` file. The mesh names must match `src/config/parts.ts`
-(cup_l, cup_r, cushion_l, cushion_r, driver_l, driver_r, headband,
-yoke_l, yoke_r, logo_l, logo_r).
+The catalogue includes three lightweight concept GLBs: `aero-earbuds.glb`, `sonora-speaker.glb`, and `pulse-watch.glb`. They are generated demo assets. Replace them with licensed production models when available and update `src/config/products.ts` if paths change.
 
-Until then the app draws a built-in procedural headphones model with the same
-part names, so the whole scroll story and exploded view work without any file.
+The original Halo H1 headphone story continues to use its procedural fallback. To use a custom headphone model, add `product.glb`, set `VITE_USE_GLB=true`, and use the mesh names documented in `src/config/parts.ts`.
+
+The product viewer uses Drei `useGLTF`, which supports Draco decoding. Keep GLB files within the configured 3 MiB desktop asset budget; use a separately optimized mobile model when production geometry is heavier. Run `npm run check:assets` to validate every catalogue GLB.

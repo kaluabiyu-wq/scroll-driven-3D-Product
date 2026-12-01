@@ -9,6 +9,8 @@ import ProgressRail from './ui/ProgressRail';
 import ScrollHint from './ui/ScrollHint';
 import StaticStory from './fallback/StaticStory';
 import { VariantProvider } from './core/preferences/VariantContext';
+import { ProductProvider } from './core/preferences/ProductContext';
+import ProductDock from './ui/ProductDock';
 import ColorSwitcher from './ui/ColorSwitcher/ColorSwitcher';
 import ProductDetails from './ui/Details/ProductDetails';
 import ShareControls from './ui/ShareControls';
@@ -28,6 +30,7 @@ function FullExperience() {
       <main id="main-content">
         <SceneCanvas />
         <Header />
+        <ProductDock />
         <ShareControls />
         <Story />
         <ProductDetails />
@@ -63,12 +66,14 @@ export default function App() {
   const mode = webglUnavailable || reducedMotion ? 'static' : 'full';
   return (
     <QualityProvider>
+    <ProductProvider>
     <VariantProvider>
       <PWAInstallPrompt />
       {mode === 'full' ? (
         <ExperienceErrorBoundary><FullExperience /></ExperienceErrorBoundary>
-      ) : <div id="main-content"><StaticStory /></div>}
+      ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /></div>}
     </VariantProvider>
+    </ProductProvider>
     </QualityProvider>
   );
 }

@@ -1,0 +1,39 @@
+import { useState } from 'react';
+import { PRODUCTS } from '../config/products';
+import { useProduct } from '../core/preferences/ProductContext';
+import ColorSwitcher from './ColorSwitcher/ColorSwitcher';
+
+export default function ProductDock({ interactive = true }: { interactive?: boolean }) {
+  const { product, productId, setProductId, interactionEnabled, setInteractionEnabled } = useProduct();
+  const [bagCount, setBagCount] = useState(0);
+  const index = PRODUCTS.findIndex((item) => item.id === productId);
+  const move = (direction: number) => setProductId(PRODUCTS[(index + direction + PRODUCTS.length) % PRODUCTS.length].id);
+  return (
+    <aside className="product-dock" aria-label="Product explorer">
+      <div className="product-dock__top">
+        <span className="eyebrow">THE COLLECTION · {String(index + 1).padStart(2, '0')} / {String(PRODUCTS.length).padStart(2, '0')}</span>
+        <div className="product-dock__arrows">
+          <button type="button" onClick={() => move(-1)} aria-label="Previous product">←</button>
+          <button type="button" onClick={() => move(1)} aria-label="Next product">→</button>
+        </div>
+      </div>
+      <label className="sr-only" htmlFor="product-select">Choose a product</label>
+      <select id="product-select" value={productId} onChange={(event) => setProductId(event.target.value)}>
+        {PRODUCTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+      </select>
+      <h2>{product.name}</h2>
+      <p className="product-dock__tagline">{product.tagline}</p>
+      <p className="product-dock__description">{product.description}</p>
+      <div className="product-dock__price">{new Intl.NumberFormat('en-US', { style: 'currency', currency: product.currency }).format(product.price)} <small>{product.currency}</small></div>
+      <ColorSwitcher always />
+      <div className="product-dock__actions">
+        <button type="button" className="product-buy" onClick={() => setBagCount((count) => count + 1)}>Add to bag <span>↗</span></button>
+        {interactive && <button type="button" className={`product-explore${interactionEnabled ? ' is-active' : ''}`} onClick={() => setInteractionEnabled(!interactionEnabled)} aria-pressed={interactionEnabled}>
+          {interactionEnabled ? 'Finish exploring' : 'Drag to explore'}
+        </button>}
+      </div>
+      <p className="product-dock__feedback" aria-live="polite">{bagCount > 0 ? `${bagCount} ${bagCount === 1 ? 'item' : 'items'} in demo bag` : 'Concept collection · demo checkout disabled'}</p>
+      <ul className="product-specs">{product.specs.map((spec) => <li key={spec}>{spec}</li>)}</ul>
+    </aside>
+  );
+}
