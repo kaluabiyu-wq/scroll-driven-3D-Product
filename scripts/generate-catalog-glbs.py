@@ -184,3 +184,19 @@ for i in range(12):
     a=2*math.pi*i/12
     add(s,f'index_{i:02d}',box((.035,.105,.018),(.51*math.sin(a),.51*math.cos(a),.22),('gold',.78,.24),f'index_{i}'))
 export(s,'pulse-watch.glb')
+
+# Headphones: AR companion asset for the procedural hero story.
+# The main story keeps its existing React geometry; this GLB supplies AR/mobile viewing.
+s=scene()
+arch=[]
+for i in range(33):
+    a=math.pi * i / 32
+    arch.append((-1.05 + 2.1 * i / 32, 0.18 + 1.18 * math.sin(a), 0))
+add(s,'headband',tube(arch,.075,('steel',.72,.28),'headband'))
+for side,x in [('l',-1.05),('r',1.05)]:
+    add(s,f'yoke_{side}',box((.13,.46,.18),(x,.32,0),('steel',.82,.24),f'yoke_{side}'))
+    add(s,f'cup_{side}',cyl(.54,.3,(x,0,0),('black',.42,.3),f'cup_{side}','x',48))
+    add(s,f'cushion_{side}',torus(.43,.12,(x + (-.17 if side == 'l' else .17),0,0),('rubber',0,.82),f'cushion_{side}','x'))
+    add(s,f'driver_{side}',cyl(.31,.08,(x + (-.2 if side == 'l' else .2),0,0),('mesh',.35,.5),f'driver_{side}','x',40))
+    add(s,f'logo_{side}',cyl(.15,.025,(x + (-.18 if side == 'l' else .18),0,0),('silver',.8,.22),f'logo_{side}','x',32))
+export(s,'halo-headphones.glb')

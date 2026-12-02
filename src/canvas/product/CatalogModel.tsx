@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { Color, MathUtils, type Group, type Mesh } from 'three';
+import { KTX2Loader } from 'three-stdlib';
+import { useThree } from '@react-three/fiber';
 import { useProduct } from '../../core/preferences/ProductContext';
 import { useProductVariant } from '../../core/preferences/VariantContext';
 import { useQualitySettings } from '../../core/preferences/QualityContext';
@@ -12,7 +14,9 @@ import ProceduralCatalogProduct from './ProceduralCatalogProduct';
 import { useExplode } from './useExplode';
 
 function LoadedCatalogModel({ url }: { url: string }) {
-  const { scene } = useGLTF(url);
+  const gl = useThree((state) => state.gl);
+  const ktx2 = useMemo(() => new KTX2Loader().setTranscoderPath('/basis/').detectSupport(gl), [gl]);
+  const { scene } = useGLTF(url, true, true, (loader) => loader.setKTX2Loader(ktx2));
   const { variant } = useProductVariant();
   const [hovered, setHovered] = useState(false);
   const clone = useMemo(() => {
@@ -38,6 +42,8 @@ function LoadedCatalogModel({ url }: { url: string }) {
         : n.includes('strap') || n.includes('foam') ? variant.foam : variant.shell;
       mats.forEach((material) => {
         if ('color' in material && material.color instanceof Color) material.color.set(tint);
+        if ('metalness' in material && typeof material.metalness === 'number' && variant.metalness !== undefined) material.metalness = variant.metalness;
+        if ('roughness' in material && typeof material.roughness === 'number' && variant.roughness !== undefined) material.roughness = variant.roughness;
         if ('emissive' in material && material.emissive instanceof Color) {
           material.emissive.set(hovered ? variant.accent : '#000000');
           if ('emissiveIntensity' in material) material.emissiveIntensity = hovered ? 0.22 : 0;

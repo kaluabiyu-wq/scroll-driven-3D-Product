@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 // Each entry lists the GLB nodes used by its product hotspots and exploded view.
 // The headphone story is procedurally modelled and validated by parts-config.test.mjs.
 const catalogue = {
+  'halo-headphones.glb': ['headband', 'yoke_l', 'yoke_r', 'cup_l', 'cup_r', 'cushion_l', 'cushion_r', 'driver_l', 'driver_r', 'logo_l', 'logo_r'],
   'aero-earbuds.glb': ['case', 'bud_l', 'bud_r', 'case_lid', 'stem_l', 'stem_r', 'tip_l', 'tip_r'],
   'sonora-speaker.glb': ['body', 'control_panel', 'endcap_l', 'endcap_r', 'grille_l', 'grille_r', 'button_1', 'button_2', 'button_3'],
   'power-bank.glb': ['body', 'cable', 'edge_trim', 'cable_connector', 'status_leds'],
@@ -23,8 +24,9 @@ function readGlb(bytes) {
 
 let failed = false;
 for (const [filename, required] of Object.entries(catalogue)) {
+  for (const candidate of [filename, filename.replace('.glb', '.mobile.glb')]) {
   try {
-    const bytes = await readFile(resolve('public/models', filename));
+    const bytes = await readFile(resolve('public/models', candidate));
     const document = readGlb(bytes);
     const names = new Set((document.nodes ?? []).map((node) => node.name).filter(Boolean));
     const missing = required.filter((name) => !names.has(name));
@@ -32,11 +34,12 @@ for (const [filename, required] of Object.entries(catalogue)) {
       failed = true;
       console.error(`${filename}: missing required model nodes: ${missing.join(', ')}`);
     } else {
-      console.log(`${filename}: validated ${required.length} hotspot/exploded-part nodes`);
+      console.log(`${candidate}: validated ${required.length} hotspot/exploded-part nodes`);
     }
   } catch (error) {
     failed = true;
-    console.error(`${filename}: ${error.message}`);
+    console.error(`${candidate}: ${error.message}`);
+  }
   }
 }
 if (failed) process.exitCode = 1;

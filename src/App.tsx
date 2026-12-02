@@ -21,6 +21,8 @@ import QualitySettings from './ui/QualitySettings/QualitySettings';
 import { QualityProvider } from './core/preferences/QualityContext';
 import ExperienceErrorBoundary from './ui/ExperienceErrorBoundary';
 import PWAInstallPrompt from './ui/PWAInstallPrompt';
+import { CartProvider } from './core/preferences/CartContext';
+import CartDrawer from './ui/CartDrawer';
 
 function FullExperience() {
   useSmoothScroll();
@@ -34,6 +36,7 @@ function FullExperience() {
         <ShareControls />
         <Story />
         <ProductDetails />
+        <CartDrawer />
         <ProgressRail />
         <ScrollHint />
         <ColorSwitcher />
@@ -67,12 +70,14 @@ export default function App() {
   return (
     <QualityProvider>
     <ProductProvider>
+    <CartProvider>
     <VariantProvider>
       <PWAInstallPrompt />
       {mode === 'full' ? (
         <ExperienceErrorBoundary><FullExperience /></ExperienceErrorBoundary>
-      ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /></div>}
+      ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /><CartDrawer /></div>}
     </VariantProvider>
+    </CartProvider>
     </ProductProvider>
     </QualityProvider>
   );

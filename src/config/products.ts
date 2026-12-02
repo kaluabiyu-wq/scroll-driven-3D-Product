@@ -4,7 +4,7 @@ export type ProductHotspot = { id: string; label: string; detail: string; positi
 export type ProductExplodeTiming = { in: readonly [number, number]; out: readonly [number, number] };
 export type ProductCameraKey = { position: [number, number, number]; lookAt: [number, number, number] };
 export type ProductConfig = {
-  id: string; name: string; tagline: string; description: string; price: number | null; currency: string;
+  id: string; name: string; tagline: string; description: string; price: number | null; priceIsPlaceholder?: boolean; currency: string;
   image: string; model: string; mobileModel?: string; scale: number; camera: [number, number, number];
   scrollTiming: { start: number; end: number }; rotationKeys: number[];
   cameraPath?: ProductCameraKey[]; cameraFovKeys?: number[]; explodeTiming?: ProductExplodeTiming; explodeParts?: { name: string; dir: [number, number, number]; distance: number; delay: number }[];
@@ -14,7 +14,9 @@ export type ProductConfig = {
 };
 
 const pictured = (shell: string, accent = '#d7e2eb'): ProductVariant[] => [
-  { id: 'as-pictured', name: 'As pictured', shell, accent, foam: shell },
+  { id: 'as-pictured', name: 'As pictured', shell, accent, foam: shell, metalness: 0.35, roughness: 0.34 },
+  { id: 'sand', name: 'Sand', shell: '#b7a58e', accent: '#d9bd91', foam: '#76695c', metalness: 0.12, roughness: 0.62 },
+  { id: 'ice', name: 'Ice', shell: '#b9c8d5', accent: '#8ed8f0', foam: '#526575', metalness: 0.68, roughness: 0.22 },
 ];
 
 const sharedStory = (name: string, design: string, details: string, components: string, use: string, overview: string) => ({
@@ -29,7 +31,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'halo-h1', name: 'Headphones', tagline: 'Over-ear headphones',
     description: 'Over-ear headphones shown in the supplied product photograph.',
-    price: null, currency: 'USD', image: '/products/headphone.jpg', model: '',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/headphone.jpg', model: '/models/halo-headphones.glb', mobileModel: '/models/halo-headphones.mobile.glb',
     scale: 1, camera: [0, 0.3, 6.2], scrollTiming: { start: 0, end: 1 },
     rotationKeys: [0.35, 1, 1.9, 2.4, 3, 4.4, Math.PI * 2 + 0.35],
     cameraPath: [
@@ -57,7 +59,7 @@ export const PRODUCTS: ProductConfig[] = [
       { name: 'logo_r', dir: [1, 0, 0], distance: 2.3, delay: 0.45 },
     ],
     variants: pictured('#e8e5df', '#c9d4dc'),
-    modelNote: 'The supplied photo is the real product reference; the existing scroll-driven headphone geometry is a procedural concept, not an exact 3D scan.',
+    modelNote: 'The supplied photo is the real product reference; the existing scroll-driven headphone geometry remains procedural; a separate GLB companion is supplied for AR and low-tier viewing, not as an exact 3D scan.',
     hotspots: [
       { id: 'headband', label: 'Headband', detail: 'The supplied image shows the over-ear headband and connecting arms.', position: [0, 1.2, 0] },
       { id: 'earcups', label: 'Ear cups', detail: 'The supplied image shows two cushioned ear cups.', position: [1.1, 0, 0.2] },
@@ -68,7 +70,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'aero-earbuds', name: 'Earbuds', tagline: 'Wireless earbuds and case',
     description: 'A pair of dark wireless earbuds shown beside their charging case.',
-    price: null, currency: 'USD', image: '/products/earbuds.jpg', model: '/models/aero-earbuds.glb',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/earbuds.jpg', model: '/models/aero-earbuds.glb', mobileModel: '/models/aero-earbuds.mobile.glb',
     scale: 1.12, camera: [0, 0.4, 5.8], scrollTiming: { start: 0.06, end: 0.94 },
     rotationKeys: [0.1, 0.9, 1.8, 2.8, 3.8, 5.1, Math.PI * 2 + 0.1],
     cameraPath: [
@@ -101,7 +103,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'sonora-speaker', name: 'Speaker', tagline: 'Portable speaker',
     description: 'A dark cylindrical portable speaker shown in a colorful desktop setup.',
-    price: null, currency: 'USD', image: '/products/speaker.jpg', model: '/models/sonora-speaker.glb',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/speaker.jpg', model: '/models/sonora-speaker.glb', mobileModel: '/models/sonora-speaker.mobile.glb',
     scale: 1.25, camera: [0, 0.2, 5.6], scrollTiming: { start: 0.02, end: 0.98 },
     rotationKeys: [0, 0.7, 1.7, 2.6, 3.7, 5.2, Math.PI * 2],
     cameraPath: [
@@ -134,7 +136,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'power-bank', name: 'Power Bank', tagline: 'Portable power bank',
     description: 'A slim dark power bank with an attached cable, shown on a light stone surface.',
-    price: null, currency: 'USD', image: '/products/power-bank.jpg', model: '/models/power-bank.glb',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/power-bank.jpg', model: '/models/power-bank.glb', mobileModel: '/models/power-bank.mobile.glb',
     scale: 1.1, camera: [0, 0.25, 5.8], scrollTiming: { start: 0.08, end: 0.92 },
     rotationKeys: [0, 0.8, 1.6, 2.5, 3.4, 5.1, Math.PI * 2],
     cameraPath: [
@@ -163,7 +165,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'usb-charger', name: 'USB Charger', tagline: 'Wall charger',
     description: 'A compact white wall charger with two round mains pins.',
-    price: null, currency: 'USD', image: '/products/usb-box.jpg', model: '/models/usb-charger.glb',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/usb-box.jpg', model: '/models/usb-charger.glb', mobileModel: '/models/usb-charger.mobile.glb',
     scale: 1.1, camera: [0, 0.25, 5.8], scrollTiming: { start: 0.04, end: 0.96 },
     rotationKeys: [0, 0.8, 1.6, 2.5, 3.4, 5.1, Math.PI * 2],
     cameraPath: [
@@ -192,7 +194,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'pulse-watch', name: 'Smartwatch', tagline: 'Wristwatch',
     description: 'A dark wristwatch with a round face and black strap, photographed on a dark fabric background.',
-    price: null, currency: 'USD', image: '/products/pulse-watch.jpg', model: '/models/pulse-watch.glb',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/pulse-watch.jpg', model: '/models/pulse-watch.glb', mobileModel: '/models/pulse-watch.mobile.glb',
     scale: 1.15, camera: [0, 0.2, 5.7], scrollTiming: { start: 0.1, end: 0.9 },
     rotationKeys: [0.2, 0.8, 1.6, 2.7, 3.8, 5.2, Math.PI * 2 + 0.2],
     cameraPath: [
@@ -224,7 +226,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'usb-drive', name: 'USB Drive', tagline: 'USB storage device',
     description: 'A compact dark USB storage device with a short integrated loop, shown on a light background.',
-    price: null, currency: 'USD', image: '/products/usb-drive.jpg', model: '/models/usb-drive.glb',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/usb-drive.jpg', model: '/models/usb-drive.glb', mobileModel: '/models/usb-drive.mobile.glb',
     scale: 1.1, camera: [0, 0.25, 5.8], scrollTiming: { start: 0.03, end: 0.97 },
     rotationKeys: [0, 0.8, 1.6, 2.5, 3.4, 5.1, Math.PI * 2],
     cameraPath: [
@@ -253,7 +255,7 @@ export const PRODUCTS: ProductConfig[] = [
   {
     id: 'usb-cables', name: 'USB Cables', tagline: 'USB charging and data cables',
     description: 'Two black USB cables, neatly arranged and secured with reusable ties.',
-    price: null, currency: 'USD', image: '/products/usb-cables.jpg', model: '/models/usb-cables.glb',
+    price: 49.99, priceIsPlaceholder: true, currency: 'USD', image: '/products/usb-cables.jpg', model: '/models/usb-cables.glb', mobileModel: '/models/usb-cables.mobile.glb',
     scale: 1.1, camera: [0, 0.25, 5.8], scrollTiming: { start: 0.12, end: 0.88 },
     rotationKeys: [0, 0.8, 1.6, 2.5, 3.4, 5.1, Math.PI * 2],
     cameraPath: [

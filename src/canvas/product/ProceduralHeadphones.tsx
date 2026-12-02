@@ -34,14 +34,14 @@ export default function ProceduralHeadphones() {
     <group ref={root}>
       <mesh name="headband" position={[0, 0.3, 0]}>
         <torusGeometry args={[1.15, 0.07, quality.tier === 'low' ? 10 : 20, detail + 16, Math.PI]} />
-        <meshStandardMaterial color={COLORS.metal} metalness={1} roughness={0.28} />
+        <meshStandardMaterial color={variant.accent} metalness={1} roughness={0.28} />
       </mesh>
 
       {SIDES.map(({ s, x }) => (
         <group key={s}>
           <mesh name={`yoke_${s}`} position={[x * 1.15, 0.38, 0]}>
             <boxGeometry args={[0.12, 0.42, 0.16]} />
-            <meshStandardMaterial color={COLORS.metal} metalness={1} roughness={0.3} />
+            <meshStandardMaterial color={variant.accent} metalness={1} roughness={0.3} />
           </mesh>
 
           <mesh name={`cup_${s}`} position={[x * 1.05, 0, 0]} rotation={SIDE_ROT}>

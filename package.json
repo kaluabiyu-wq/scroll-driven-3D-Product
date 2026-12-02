@@ -12,7 +12,12 @@
     "generate:catalog": "python scripts/generate-catalog-glbs.py",
     "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
     "check": "npm run test && npm run check:assets && npm run build",
-    "check:assets": "node scripts/check-asset-budget.mjs"
+    "check:assets": "node scripts/check-asset-budget.mjs",
+    "optimize:model": "node scripts/optimize-model.mjs",
+    "optimize:catalog": "node scripts/optimize-catalog.mjs",
+    "generate:mobile": "python scripts/generate-mobile-models.py",
+    "generate:catalog:all": "npm run generate:catalog && npm run generate:mobile",
+    "copy:basis": "node scripts/copy-basis-transcoder.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

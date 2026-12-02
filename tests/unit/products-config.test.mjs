@@ -43,8 +43,9 @@ test('each configured GLB is a valid compact binary glTF asset', async () => {
   }
 });
 
-test('the headphone hero keeps its existing procedural model while every catalogue accessory has a GLB', () => {
-  assert.equal(getProduct('halo-h1').model, '');
+test('the headphone hero keeps its existing procedural scene and every catalogue product has a GLB companion', () => {
+  assert.ok(getProduct('halo-h1').model.endsWith('.glb'));
+  assert.match(getProduct('halo-h1').modelNote ?? '', /procedural/i);
   for (const product of PRODUCTS.filter((item) => item.id !== 'halo-h1')) {
     assert.ok(product.model.endsWith('.glb'), `${product.id} has a dedicated GLB`);
     assert.match(product.modelNote ?? '', /not an exact scan/i);
