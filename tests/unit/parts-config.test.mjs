@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PARTS } from '../../src/config/parts.ts';
+import { getProduct } from '../../src/config/products.ts';
 
 const requiredNames = [
   'headband', 'yoke_l', 'yoke_r', 'cushion_l', 'cushion_r',
@@ -12,6 +13,11 @@ test('exploded-view configuration covers every named product part exactly once',
   const names = PARTS.map((part) => part.name);
   assert.deepEqual([...names].sort(), [...requiredNames].sort());
   assert.equal(new Set(names).size, names.length);
+});
+
+test('the headphone product config owns the same exploded-part manifest as the procedural hero', () => {
+  const configured = getProduct('halo-h1').explodeParts ?? [];
+  assert.deepEqual(configured.map((part) => part.name).sort(), PARTS.map((part) => part.name).sort());
 });
 
 test('every exploded part has a finite direction, distance and stagger delay', () => {

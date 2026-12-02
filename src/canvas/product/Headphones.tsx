@@ -1,10 +1,9 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils, type Group } from 'three';
-import { ROTATION_KEYS } from '../../config/timeline';
 import { GLB_MOBILE_URL, GLB_URL, USE_GLB } from '../../config/quality';
 import { useQualitySettings } from '../../core/preferences/QualityContext';
-import { sampleKeys } from '../../animation/math';
+import { clamp01, sampleKeys } from '../../animation/math';
 import { scrollState } from '../../core/scroll/scrollState';
 import ProceduralHeadphones from './ProceduralHeadphones';
 import GlbHeadphones from './GlbHeadphones';
@@ -23,7 +22,8 @@ export default function Headphones() {
   const shouldUseGlb = USE_GLB && (quality.tier !== 'low' || mobileModelAvailable);
 
   useFrame(({ clock }, delta) => {
-    group.current.rotation.y = sampleKeys(ROTATION_KEYS, scrollState.current);
+    const progress = clamp01((scrollState.current - product.scrollTiming.start) / (product.scrollTiming.end - product.scrollTiming.start));
+    group.current.rotation.y = sampleKeys(product.rotationKeys, progress);
     group.current.position.y = Math.sin(clock.elapsedTime * 0.8) * 0.04;
     const scale = MathUtils.damp(group.current.scale.x, 1, 7, delta);
     group.current.scale.setScalar(scale);

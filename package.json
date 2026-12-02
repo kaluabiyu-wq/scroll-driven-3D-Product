@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/unit/*.test.mjs",
     "check:parts": "node scripts/check-part-names.mjs",
+    "generate:catalog": "python scripts/generate-catalog-glbs.py",
     "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
     "check": "npm run test && npm run check:assets && npm run build",
     "check:assets": "node scripts/check-asset-budget.mjs"

@@ -7,6 +7,7 @@ import { PARTS } from '../../config/parts';
 import { EXPLODE } from '../../config/timeline';
 import { remap } from '../../animation/math';
 import { explodeAmount, partAmount } from '../../animation/explode';
+import { useProduct } from '../../core/preferences/ProductContext';
 import { scrollState } from '../../core/scroll/scrollState';
 
 const CALLOUTS = [
@@ -29,19 +30,22 @@ const quaternion = new Quaternion();
 
 /** HTML labels and connector lines follow their exploded parts in the product group. */
 export default function CalloutLayer() {
+  const { product } = useProduct();
   const root = useRef<Group | null>(null);
   const labels = useRef<(Group | null)[]>([]);
   const connectors = useRef<(Mesh | null)[]>([]);
   const anchors = useRef<(Mesh | null)[]>([]);
   useFrame(() => {
     const progress = scrollState.current;
-    const open = remap(progress, EXPLODE.in[0], EXPLODE.in[1]);
-    const close = remap(progress, EXPLODE.out[0], EXPLODE.out[1]);
+    const timing = product.explodeTiming ?? EXPLODE;
+    const configuredParts = product.explodeParts ?? PARTS;
+    const open = remap(progress, timing.in[0], timing.in[1]);
+    const close = remap(progress, timing.out[0], timing.out[1]);
     if (root.current) root.current.visible = open > 0.12 && close < 0.9;
-    const amount = explodeAmount(progress);
+    const amount = explodeAmount(progress, timing);
     CALLOUTS.forEach((item, index) => {
       const group = labels.current[index];
-      const cfg = PARTS.find((part) => part.name === item.name);
+      const cfg = configuredParts.find((part) => part.name === item.name);
       if (!group || !cfg) return;
       const weight = partAmount(amount, cfg.delay);
       const offsetX = cfg.dir[0] * cfg.distance * weight;

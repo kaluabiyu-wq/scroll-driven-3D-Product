@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, useGLTF } from '@react-three/drei';
+import { useGLTF } from '@react-three/drei';
 import { Color, MathUtils, type Group, type Mesh } from 'three';
 import { useProduct } from '../../core/preferences/ProductContext';
 import { useProductVariant } from '../../core/preferences/VariantContext';
@@ -8,6 +8,8 @@ import { useQualitySettings } from '../../core/preferences/QualityContext';
 import { scrollState } from '../../core/scroll/scrollState';
 import { clamp01, sampleKeys } from '../../animation/math';
 import ProductHotspots from './ProductHotspots';
+import ProceduralCatalogProduct from './ProceduralCatalogProduct';
+import { useExplode } from './useExplode';
 
 function LoadedCatalogModel({ url }: { url: string }) {
   const { scene } = useGLTF(url);
@@ -32,7 +34,7 @@ function LoadedCatalogModel({ url }: { url: string }) {
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       const n = mesh.name.toLowerCase();
       const tint = n.includes('screen') || n.includes('display') ? '#182538'
-        : n.includes('accent') || n.includes('control') || n.includes('tip') || n.includes('crown') ? variant.accent
+        : n.includes('accent') || n.includes('control') || n.includes('tip') || n.includes('crown') || n.includes('pin') || n.includes('connector') || n.includes('bezel') || n.includes('button') || n.includes('grille') || n.includes('loop') || n.includes('trim') || n.includes('stem') ? variant.accent
         : n.includes('strap') || n.includes('foam') ? variant.foam : variant.shell;
       mats.forEach((material) => {
         if ('color' in material && material.color instanceof Color) material.color.set(tint);
@@ -51,6 +53,7 @@ export default function CatalogModel() {
   const { product } = useProduct();
   const { quality } = useQualitySettings();
   const modelUrl = quality.tier === 'low' && product.mobileModel ? product.mobileModel : product.model;
+  useExplode(root, modelUrl, product.explodeParts ?? [], product.explodeTiming);
   useEffect(() => { if (root.current) root.current.scale.setScalar(product.scale * 0.88); }, [product.id, product.scale]);
   useFrame(({ clock }, delta) => {
     if (!root.current) return;
@@ -65,12 +68,7 @@ export default function CatalogModel() {
       {modelUrl ? (
         <LoadedCatalogModel url={modelUrl} />
       ) : (
-        <Html center transform distanceFactor={3.1} position={[0, 0, 0]}>
-          <div className="product-photo-stage">
-            <img src={product.image} alt={`${product.name} product photograph`} />
-            <span>PHOTO PREVIEW · 3D MODEL NOT SUPPLIED</span>
-          </div>
-        </Html>
+        <ProceduralCatalogProduct />
       )}
       <ProductHotspots items={product.hotspots} />
     </group>

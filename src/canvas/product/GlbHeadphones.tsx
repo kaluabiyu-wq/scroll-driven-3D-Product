@@ -4,12 +4,14 @@ import { Color } from 'three';
 import type { Group, Mesh } from 'three';
 
 import { useProductVariant } from '../../core/preferences/VariantContext';
+import { useProduct } from '../../core/preferences/ProductContext';
 import { useExplode } from './useExplode';
 
 /** Loads a Blender export, clones its materials and applies the selected finish. */
 export default function GlbHeadphones({ url }: { url: string }) {
   const { scene } = useGLTF(url);
   const { variant } = useProductVariant();
+  const { product } = useProduct();
   const productScene = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((object) => {
@@ -22,7 +24,7 @@ export default function GlbHeadphones({ url }: { url: string }) {
     return clone;
   }, [scene]);
   const root = useRef<Group>(null!);
-  useExplode(root, productScene);
+  useExplode(root, productScene, product.explodeParts ?? [], product.explodeTiming);
 
   useEffect(() => {
     productScene.traverse((object) => {

@@ -4,6 +4,8 @@ import { useFrame } from '@react-three/fiber';
 import { Vector3 } from 'three';
 import type { Object3D } from 'three';
 import { PARTS } from '../../config/parts';
+import { EXPLODE } from '../../config/timeline';
+import type { ProductExplodeTiming } from '../../config/products';
 import type { PartConfig } from '../../config/parts';
 import { explodeAmount, partAmount } from '../../animation/explode';
 import { scrollState } from '../../core/scroll/scrollState';
@@ -17,7 +19,12 @@ type Item = { obj: Object3D; origin: Vector3; dir: Vector3; cfg: PartConfig };
  * Note: directions are applied in each part's parent space, so parts should be
  * top-level objects with no extra rotation or scale (see the Blender guide).
  */
-export function useExplode(root: RefObject<Object3D | null>, ready: unknown) {
+export function useExplode(
+  root: RefObject<Object3D | null>,
+  ready: unknown,
+  parts: readonly PartConfig[] = PARTS,
+  timing: ProductExplodeTiming = EXPLODE,
+) {
   const items = useRef<Item[]>([]);
 
   useEffect(() => {
@@ -27,7 +34,7 @@ export function useExplode(root: RefObject<Object3D | null>, ready: unknown) {
     const found: Item[] = [];
     const missing: string[] = [];
 
-    for (const cfg of PARTS) {
+    for (const cfg of parts) {
       const obj = group.getObjectByName(cfg.name);
       if (!obj) {
         missing.push(cfg.name);
@@ -49,10 +56,10 @@ export function useExplode(root: RefObject<Object3D | null>, ready: unknown) {
     return () => {
       for (const it of found) it.obj.position.copy(it.origin);
     };
-  }, [root, ready]);
+  }, [root, ready, parts]);
 
   useFrame(() => {
-    const amount = explodeAmount(scrollState.current);
+    const amount = explodeAmount(scrollState.current, timing);
     for (const it of items.current) {
       const a = partAmount(amount, it.cfg.delay);
       it.obj.position.copy(it.origin).addScaledVector(it.dir, it.cfg.distance * a);

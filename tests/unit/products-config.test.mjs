@@ -43,10 +43,10 @@ test('each configured GLB is a valid compact binary glTF asset', async () => {
   }
 });
 
-test('products without a supplied matching model are explicitly identified as photo previews', () => {
-  const imageOnly = PRODUCTS.filter((product) => !product.model);
-  assert.deepEqual(imageOnly.map((product) => product.id), ['halo-h1', 'power-bank', 'usb-charger', 'usb-drive', 'usb-cables']);
-  for (const product of imageOnly.filter((item) => item.id !== 'halo-h1')) {
-    assert.match(product.modelNote ?? '', /3D model has not been supplied/i);
+test('the headphone hero keeps its existing procedural model while every catalogue accessory has a GLB', () => {
+  assert.equal(getProduct('halo-h1').model, '');
+  for (const product of PRODUCTS.filter((item) => item.id !== 'halo-h1')) {
+    assert.ok(product.model.endsWith('.glb'), `${product.id} has a dedicated GLB`);
+    assert.match(product.modelNote ?? '', /not an exact scan/i);
   }
 });

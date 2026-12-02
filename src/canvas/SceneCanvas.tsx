@@ -3,7 +3,6 @@ import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, OrbitControls } from '@react-three/drei';
 import { useQualitySettings } from '../core/preferences/QualityContext';
 import { useProduct } from '../core/preferences/ProductContext';
-import CameraRig from './CameraRig';
 import ProductCamera from './ProductCamera';
 import ScrollSync from './ScrollSync';
 import Headphones from './product/Headphones';
@@ -39,7 +38,7 @@ export default function SceneCanvas() {
         }}
       >
         <ScrollSync />
-        {product.id === 'halo-h1' ? <CameraRig /> : <ProductCamera />}
+        <ProductCamera />
         <ambientLight intensity={0.3} />
         <directionalLight position={[4, 5, 3]} intensity={1.6} castShadow />
         <directionalLight position={[-4, 2, -3]} intensity={0.8} color="#9fc3ff" />

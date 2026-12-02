@@ -3,6 +3,7 @@ import type { Group } from 'three';
 import { useExplode } from './useExplode';
 import { useProductVariant } from '../../core/preferences/VariantContext';
 import { useQualitySettings } from '../../core/preferences/QualityContext';
+import { useProduct } from '../../core/preferences/ProductContext';
 
 /**
  * Built-in stand-in for the Blender model, with the same part names.
@@ -24,9 +25,10 @@ const COLORS = {
 export default function ProceduralHeadphones() {
   const root = useRef<Group | null>(null);
   const { variant } = useProductVariant();
+  const { product } = useProduct();
   const { quality } = useQualitySettings();
   const detail = quality.tier === 'low' ? 24 : quality.tier === 'medium' ? 40 : 64;
-  useExplode(root, 'procedural');
+  useExplode(root, 'procedural', product.explodeParts ?? [], product.explodeTiming);
 
   return (
     <group ref={root}>
