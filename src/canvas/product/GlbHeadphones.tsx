@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { Color } from 'three';
+import gsap from 'gsap';
 import type { Group, Mesh } from 'three';
 
 import { useProductVariant } from '../../core/preferences/VariantContext';
@@ -37,11 +38,21 @@ export default function GlbHeadphones({ url }: { url: string }) {
         : name.includes('cup') ? variant.shell : null;
       if (!color) return;
       materials.forEach((material) => {
-        if ('color' in material && material.color instanceof Color) material.color.set(color);
-        if (name.includes('logo') && 'emissive' in material && material.emissive instanceof Color) material.emissive.set(color);
+        const target = new Color(color);
+        if ('color' in material && material.color instanceof Color) gsap.to(material.color, { r: target.r, g: target.g, b: target.b, duration: 0.58, ease: 'power2.inOut', overwrite: true });
+        if (name.includes('logo') && 'emissive' in material && material.emissive instanceof Color) gsap.to(material.emissive, { r: target.r, g: target.g, b: target.b, duration: 0.58, ease: 'power2.inOut', overwrite: true });
       });
     });
   }, [productScene, variant]);
+
+  useEffect(() => () => {
+    productScene.traverse((object) => {
+      if (!('isMesh' in object) || !object.isMesh) return;
+      const mesh = object as import('three').Mesh;
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      materials.forEach((material) => { gsap.killTweensOf(material); if ('color' in material) gsap.killTweensOf(material.color); if ('emissive' in material) gsap.killTweensOf(material.emissive); });
+    });
+  }, [productScene]);
 
   return (
     <group ref={root}>

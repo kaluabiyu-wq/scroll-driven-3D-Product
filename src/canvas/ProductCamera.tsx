@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { CatmullRomCurve3, Vector3, type PerspectiveCamera } from 'three';
+import { CatmullRomCurve3, MathUtils, Vector3, type PerspectiveCamera } from 'three';
 import { useProduct } from '../core/preferences/ProductContext';
 import { scrollState } from '../core/scroll/scrollState';
 import { clamp01, sampleKeys } from '../animation/math';
@@ -21,7 +21,7 @@ export default function ProductCamera() {
   const position = useMemo(() => new Vector3(), []);
   const target = useMemo(() => new Vector3(), []);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (interactionEnabled) return;
     const { start, end } = product.scrollTiming;
     const progress = clamp01((scrollState.current - start) / Math.max(0.001, end - start));
@@ -31,12 +31,19 @@ export default function ProductCamera() {
       const pullback = Math.min(2, 1 / Math.pow(aspect, 0.6));
       position.sub(target).multiplyScalar(pullback).add(target);
     }
-    camera.position.copy(position);
-    camera.lookAt(target);
+    // Smoothly settle between product-specific camera paths instead of snapping.
+    const blend = 1 - Math.exp(-4.8 * delta);
+    camera.position.lerp(position, blend);
+    const currentLook = camera.userData.haloLookTarget as Vector3 | undefined;
+    if (!currentLook) camera.userData.haloLookTarget = target.clone();
+    const lookTarget = camera.userData.haloLookTarget as Vector3;
+    lookTarget.lerp(target, blend);
+    camera.lookAt(lookTarget);
     if (product.cameraFovKeys?.length) {
       const fov = sampleKeys(product.cameraFovKeys, progress);
-      if (Math.abs(camera.fov - fov) > 0.01) {
-        camera.fov = fov;
+      const nextFov = MathUtils.damp(camera.fov, fov, 4.2, delta);
+      if (Math.abs(camera.fov - nextFov) > 0.001) {
+        camera.fov = nextFov;
         camera.updateProjectionMatrix();
       }
     }

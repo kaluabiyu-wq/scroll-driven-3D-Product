@@ -161,3 +161,18 @@ npm run test:e2e
 ```
 
 Playwright is an optional development dependency in this archive. Install `@playwright/test` and Chromium before running the E2E suite. Lighthouse and physical-device performance must be measured on the target deployment; this repository does not claim measured scores.
+
+## Motion and 3D quality tiers
+
+The product presentation uses GSAP-timed model assembly and finish transitions, eased product-camera settling, restrained idle float/rotation, scroll-linked chapter parallax and desktop-only magnetic CTA feedback. Orbit mode exposes a drag/zoom hint. The studio lighting rig is shared across products; contact shadows follow the selected quality tier, while bloom, depth of field and vignette are enabled only on High. Low and Medium avoid the post-processing composer, and the existing reduced-motion preference selects the static story instead of mounting the animated WebGL experience.
+
+After installing dependencies, validate the motion update with:
+
+```bash
+npm test
+npm run check:assets
+npm run build
+npm run test:e2e
+```
+
+Review animation pacing, orbit guidance, high-tier post-processing and reduced-motion behavior in real browsers and on physical mobile devices before release. Automated source tests do not replace visual or GPU performance validation.

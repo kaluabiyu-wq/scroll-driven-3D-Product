@@ -8,6 +8,7 @@ import ScrollSync from './ScrollSync';
 import Headphones from './product/Headphones';
 import CatalogModel from './product/CatalogModel';
 import ModelErrorBoundary from './product/ModelErrorBoundary';
+import HighQualityPost from './HighQualityPost';
 
 /** Fixed full-screen product canvas; pointer input is enabled only in explore mode. */
 export default function SceneCanvas() {
@@ -39,9 +40,11 @@ export default function SceneCanvas() {
       >
         <ScrollSync />
         <ProductCamera />
-        <ambientLight intensity={0.3} />
-        <directionalLight position={[4, 5, 3]} intensity={1.6} castShadow />
-        <directionalLight position={[-4, 2, -3]} intensity={0.8} color="#9fc3ff" />
+        {/* Three-point studio rig: soft key, cool fill and restrained rim. */}
+        <ambientLight intensity={0.22} />
+        <directionalLight name="studio-key" position={[4.5, 6, 5]} intensity={2.15} color="#fff1df" castShadow />
+        <directionalLight name="studio-fill" position={[-5, 1.8, 3]} intensity={0.72} color="#b9d5ff" />
+        <pointLight name="studio-rim" position={[0.5, 3.5, -4.5]} intensity={1.35} color="#a7fff0" distance={12} />
         <Environment files="/studio.hdr" background={false} />
         <Suspense fallback={null}>
           {product.id === 'halo-h1' ? <Headphones /> : (
@@ -51,8 +54,10 @@ export default function SceneCanvas() {
           )}
         </Suspense>
         {interactionEnabled && <OrbitControls makeDefault enableDamping dampingFactor={0.08} minDistance={3.2} maxDistance={9} enablePan={false} />}
-        {quality.shadows && <ContactShadows position={[0, -1.35, 0]} opacity={0.35} scale={9} blur={2.6} far={3} />}
+        {quality.shadows && <ContactShadows position={[0, -1.35, 0]} opacity={0.38} scale={9} blur={2.8} far={3.2} />}
+        {quality.tier === 'high' && <HighQualityPost />}
       </Canvas>
+      {interactionEnabled && <div className="orbit-hint" role="status"><span className="orbit-hint__icon" aria-hidden="true">↔</span> Drag to rotate · Scroll to zoom</div>}
     </div>
   );
 }

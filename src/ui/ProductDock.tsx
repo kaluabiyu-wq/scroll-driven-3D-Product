@@ -32,8 +32,8 @@ export default function ProductDock({ interactive = true }: { interactive?: bool
       {product.variants.length > 1 && <ColorSwitcher always />}
       <ARButton />
       <div className="product-dock__actions">
-        <button type="button" className="product-buy" onClick={() => cart.add(product.id, variant.id)}>Add to cart <span>↗</span></button>
-        {interactive && <button type="button" className={`product-explore${interactionEnabled ? ' is-active' : ''}`} onClick={() => setInteractionEnabled(!interactionEnabled)} aria-pressed={interactionEnabled}>
+        <button type="button" className="product-buy magnetic-button" onClick={() => cart.add(product.id, variant.id)}>Add to cart <span>↗</span></button>
+        {interactive && <button type="button" className={`product-explore magnetic-button${interactionEnabled ? ' is-active' : ''}`} onClick={() => setInteractionEnabled(!interactionEnabled)} aria-pressed={interactionEnabled}>
           {interactionEnabled ? 'Finish exploring' : 'Drag to explore'}
         </button>}
       </div>

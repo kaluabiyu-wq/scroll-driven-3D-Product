@@ -30,9 +30,9 @@ export default function Story() {
           },
         });
 
-        tl.fromTo(text, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1 });
+        tl.fromTo(text, { opacity: 0, y: 42, x: i % 2 === 0 ? -14 : 14 }, { opacity: 1, y: 0, x: 0, duration: 1, ease: 'power2.out' });
         if (!isLast) {
-          tl.to(text, { opacity: 1, duration: 2 }).to(text, { opacity: 0, y: -40, duration: 1 });
+          tl.to(text, { opacity: 1, duration: 2 }).to(text, { opacity: 0, y: -46, x: i % 2 === 0 ? 10 : -10, duration: 1 });
         }
       });
     }, root);
@@ -58,9 +58,9 @@ export default function Story() {
               <h2 id={`${c.id}-title`}>{product.story[c.id]?.title ?? c.title}</h2>
             )}
             <p className={c.id === 'intro' ? 'hero-description' : undefined}>{c.id === 'intro' ? product.description : c.id === 'buy' ? `Explore ${product.name} in your preferred finish.` : (product.story[c.id]?.text ?? c.text)}</p>
-            {c.id === 'intro' && <a className="cta hero-cta" href="#details">Discover the details <span aria-hidden="true">↗</span></a>}
+            {c.id === 'intro' && <a className="cta hero-cta magnetic-button" href="#details">Discover the details <span aria-hidden="true">↗</span></a>}
             {c.cta && (
-              <a className="cta" href="#details">
+              <a className="cta magnetic-button" href="#details">
                 {c.cta}
               </a>
             )}

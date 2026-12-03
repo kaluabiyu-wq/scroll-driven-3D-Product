@@ -26,6 +26,7 @@ import { CartProvider } from './core/preferences/CartContext';
 import { useProduct } from './core/preferences/ProductContext';
 import { useProductVariant } from './core/preferences/VariantContext';
 import CartDrawer from './ui/CartDrawer';
+import MagneticButtons from './ui/MagneticButtons';
 
 
 function ThemeFrame({ children }: { children: ReactNode }) {
@@ -61,6 +62,7 @@ function FullExperience() {
         <KeyboardNavigation />
         <QualitySettings />
         <Loader />
+        <MagneticButtons />
       </main>
     </>
   );
