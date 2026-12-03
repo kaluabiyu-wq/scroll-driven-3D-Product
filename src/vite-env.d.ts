@@ -1,5 +1,12 @@
 /// <reference types="vite/client" />
 
+interface ImportMetaEnv {
+  readonly CHECKOUT_URL?: string;
+}
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
+
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
 
 declare module 'react' {

@@ -27,6 +27,7 @@ import { useProduct } from './core/preferences/ProductContext';
 import { useProductVariant } from './core/preferences/VariantContext';
 import CartDrawer from './ui/CartDrawer';
 import MagneticButtons from './ui/MagneticButtons';
+import StickyBuyBar from './ui/StickyBuyBar';
 
 
 function ThemeFrame({ children }: { children: ReactNode }) {
@@ -53,6 +54,7 @@ function FullExperience() {
         <ShareControls />
         <Story />
         <ProductDetails />
+        <StickyBuyBar />
         <CartDrawer />
         <ProgressRail />
         <ScrollHint />
@@ -94,7 +96,7 @@ export default function App() {
       <PWAInstallPrompt />
       {mode === 'full' ? (
         <ExperienceErrorBoundary><FullExperience /></ExperienceErrorBoundary>
-      ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /><CartDrawer /></div>}
+      ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /><ProductDetails /><StickyBuyBar /><CartDrawer /></div>}
       </ThemeFrame>
     </VariantProvider>
     </CartProvider>

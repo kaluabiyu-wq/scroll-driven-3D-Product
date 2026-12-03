@@ -44,7 +44,8 @@ test('cart implementation supports line identity, quantity, subtotal and removal
 test('cart drawer labels placeholder pricing and does not claim checkout is live', () => {
   const source = readFileSync(new URL('../../src/ui/CartDrawer.tsx', import.meta.url), 'utf8');
   assert.match(source, /illustrative placeholders/);
-  assert.match(source, /Checkout is not connected yet/);
+  assert.match(source, /Checkout is not configured/);
+  assert.match(source, /CHECKOUT_URL/);
   assert.match(source, /disabled=\{!cart\.lines\.length\}/);
 });
 

@@ -4,7 +4,7 @@ React + Vite + TypeScript + three + @react-three/fiber + drei + GSAP ScrollTrigg
 
 A collection of eight product references supplied as photographs: headphones, earbuds, speaker, power bank, USB charger, smartwatch, USB drive and USB cables. The existing scroll-driven Three.js/R3F experience, product navigation, loading flow, responsive quality controls and accessibility fallbacks are retained.
 
-The supplied ZIP contains JPG photographs, not 3D model files. The existing GLBs remain lightweight category concept models for earbuds, speaker and smartwatch; they are not scans of the pictured products. Products without matching models use an explicit photo-preview stage. Product prices and technical specifications are left unset unless the owner supplies verified information.
+The supplied ZIP contains JPG photographs, not 3D model files. The existing GLBs remain lightweight category concept models for earbuds, speaker and smartwatch; they are not scans of the pictured products. Products without matching models use an explicit photo-preview stage. Displayed prices are illustrative placeholders; verified technical specifications must be supplied by the owner before launch.
 
 ## Product catalogue assets
 
@@ -113,7 +113,7 @@ Install the optional Playwright runner and Chromium with `npm i -D @playwright/t
 
 ## Product experience additions
 
-The experience retains the native share/copy-link control, contextual Back to top action, exploded-view labels, connector lines and accessible loading progress. The eight supplied product photos appear in the catalogue and product details. Product prices and unverified technical claims are intentionally omitted.
+The experience retains the native share/copy-link control, contextual Back to top action, exploded-view labels, connector lines and accessible loading progress. The eight supplied product photos appear in the catalogue and product details. Unverified technical claims are not presented as facts; launch specification fields are explicit placeholders in src/config/content.ts.
 
 ## Continuous integration and release QA
 
@@ -147,7 +147,7 @@ The local demo-bag counter is not connected to a real cart, checkout or payment 
 
 Each catalogue entry currently exposes three configurable finish presets (`As pictured`, `Sand`, `Ice`) from `src/config/products.ts`. These are illustrative material presets applied to the loaded model; they are not verified manufacturer colourways or a guarantee that every third-party GLB uses the expected material slots. Variant preference is stored per product in local storage.
 
-The client-side cart supports product/finish line items, quantity changes, removal and subtotal calculation. Displayed prices are explicitly marked as placeholders. The Buy action is informational only: no payment provider, order API, inventory or checkout is connected.
+The client-side cart supports product/finish line items, quantity changes, removal and subtotal calculation. Displayed prices are explicitly marked as placeholders. The cart Buy action can redirect to a public hosted checkout destination configured through CHECKOUT_URL; no order API, inventory validation or payment backend is included.
 
 The AR control is capability-gated and uses the browser's model-viewer integrations where supported (WebXR / Android Scene Viewer and Apple Quick Look). Availability depends on browser, device and model support; it is not guaranteed on desktop browsers.
 
@@ -176,3 +176,27 @@ npm run test:e2e
 ```
 
 Review animation pacing, orbit guidance, high-tier post-processing and reduced-motion behavior in real browsers and on physical mobile devices before release. Automated source tests do not replace visual or GPU performance validation.
+
+
+## Launch content and checkout (Phase 3)
+
+All owner-editable launch copy is centralized in `src/config/content.ts`, keyed by product ID. Update the specification values, feature descriptions, in-the-box list, FAQ answers and testimonial placeholders there. The current entries are deliberately placeholders; customer quotes are visibly labelled as placeholders and must be replaced with approved reviews or removed before launch. Product images alone do not establish technical specifications, package contents, compatibility, performance, warranty or customer sentiment.
+
+The product detail experience includes:
+- Specification cards and a feature grid.
+- An in-the-box list.
+- FAQ accordions and clearly marked testimonial placeholders.
+- The existing finish comparison and a site footer.
+- A sticky buy bar showing the selected product, finish and current price label; its Add to cart action adds the active finish to the existing cart.
+
+### Hosted checkout hook
+
+Set the public `CHECKOUT_URL` environment variable to your hosted checkout destination before building:
+
+```dotenv
+CHECKOUT_URL=https://your-hosted-checkout.example
+```
+
+Vite is configured to expose `CHECKOUT_URL` to client code. This is appropriate only for a public destination URL; never put API keys, payment secrets or private credentials in it. The cart Buy button redirects to that URL when configured. If it is unset, the cart displays a setup notice instead. This hook does not create a checkout session or pass cart line items to a provider; implement that through a trusted server/backend or provider integration before taking payments.
+
+Run `npm test`, `npm run check:assets`, `npm run build` and `npm run test:e2e` after installing dependencies. Replace all content placeholders and validate the hosted checkout flow before launch.
