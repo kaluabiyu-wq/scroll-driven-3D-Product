@@ -141,3 +141,23 @@ The catalogue contains the eight products supplied in `3d products.zip`: headpho
 The supplied archive contains photographs only, not matching 3D models. The existing headphone procedural geometry and three compact category GLBs (earbuds, speaker and smartwatch) remain illustrative concept previews, not exact scans of the photographed products. The other products use a labelled photo-preview stage until matching GLBs are supplied. Prices are displayed as “Price not provided” because the archive contains no pricing information.
 
 The local demo-bag counter is not connected to a real cart, checkout or payment provider. No new dependencies are required. The service worker cache was versioned and now caches `/products/` images after they are requested.
+
+
+## Variants, cart and AR preview
+
+Each catalogue entry currently exposes three configurable finish presets (`As pictured`, `Sand`, `Ice`) from `src/config/products.ts`. These are illustrative material presets applied to the loaded model; they are not verified manufacturer colourways or a guarantee that every third-party GLB uses the expected material slots. Variant preference is stored per product in local storage.
+
+The client-side cart supports product/finish line items, quantity changes, removal and subtotal calculation. Displayed prices are explicitly marked as placeholders. The Buy action is informational only: no payment provider, order API, inventory or checkout is connected.
+
+The AR control is capability-gated and uses the browser's model-viewer integrations where supported (WebXR / Android Scene Viewer and Apple Quick Look). Availability depends on browser, device and model support; it is not guaranteed on desktop browsers.
+
+Run quality checks:
+
+```bash
+npm test
+npm run check:assets
+npm run build
+npm run test:e2e
+```
+
+Playwright is an optional development dependency in this archive. Install `@playwright/test` and Chromium before running the E2E suite. Lighthouse and physical-device performance must be measured on the target deployment; this repository does not claim measured scores.

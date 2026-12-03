@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { Color, MathUtils, type Group, type Mesh } from 'three';
-import { KTX2Loader } from 'three-stdlib';
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { useThree } from '@react-three/fiber';
 import { useProduct } from '../../core/preferences/ProductContext';
 import { useProductVariant } from '../../core/preferences/VariantContext';
