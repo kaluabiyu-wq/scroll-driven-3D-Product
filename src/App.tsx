@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { hasWebGL } from './core/device/detect';
 import { useSmoothScroll } from './core/scroll/useSmoothScroll';
 import SceneCanvas from './canvas/SceneCanvas';
@@ -22,7 +23,22 @@ import { QualityProvider } from './core/preferences/QualityContext';
 import ExperienceErrorBoundary from './ui/ExperienceErrorBoundary';
 import PWAInstallPrompt from './ui/PWAInstallPrompt';
 import { CartProvider } from './core/preferences/CartContext';
+import { useProduct } from './core/preferences/ProductContext';
+import { useProductVariant } from './core/preferences/VariantContext';
 import CartDrawer from './ui/CartDrawer';
+
+
+function ThemeFrame({ children }: { children: ReactNode }) {
+  const { product } = useProduct();
+  const { variant } = useProductVariant();
+  const themeStyle = {
+    '--product-accent': variant.accent,
+    '--product-accent-soft': `${variant.accent}26`,
+    '--product-shell': variant.shell,
+    '--product-foam': variant.foam,
+  } as CSSProperties;
+  return <div className="app-theme" data-product={product.id} data-finish={variant.id} style={themeStyle}>{children}</div>;
+}
 
 function FullExperience() {
   useSmoothScroll();
@@ -72,10 +88,12 @@ export default function App() {
     <ProductProvider>
     <CartProvider>
     <VariantProvider>
+      <ThemeFrame>
       <PWAInstallPrompt />
       {mode === 'full' ? (
         <ExperienceErrorBoundary><FullExperience /></ExperienceErrorBoundary>
       ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /><CartDrawer /></div>}
+      </ThemeFrame>
     </VariantProvider>
     </CartProvider>
     </ProductProvider>

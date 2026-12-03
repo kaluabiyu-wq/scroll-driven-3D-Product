@@ -50,18 +50,21 @@ export default function Story() {
           aria-labelledby={`${c.id}-title`}
           style={{ height: `${(c.end - c.start) * 700 + (i === chapters.length - 1 ? 100 : 0)}svh`, minHeight: '0' }}
         >
-          <div className="chapter-text">
+          <div className={`chapter-text${c.id === 'intro' ? ' chapter-text--hero' : ''}`}>
+            {c.id === 'intro' && <p className="hero-kicker"><span className="hero-kicker__mark" /> HALO / OBJECTS FOR EVERYDAY</p>}
             {c.id === 'intro' ? (
-              <h1 id={`${c.id}-title`}>{product.name}</h1>
+              <h1 id={`${c.id}-title`}><span className="hero-title__prefix">Meet</span> {product.name}<span className="hero-title__period">.</span></h1>
             ) : (
               <h2 id={`${c.id}-title`}>{product.story[c.id]?.title ?? c.title}</h2>
             )}
-            <p>{c.id === 'intro' ? product.description : c.id === 'buy' ? `Explore ${product.name} in your preferred finish.` : (product.story[c.id]?.text ?? c.text)}</p>
+            <p className={c.id === 'intro' ? 'hero-description' : undefined}>{c.id === 'intro' ? product.description : c.id === 'buy' ? `Explore ${product.name} in your preferred finish.` : (product.story[c.id]?.text ?? c.text)}</p>
+            {c.id === 'intro' && <a className="cta hero-cta" href="#details">Discover the details <span aria-hidden="true">↗</span></a>}
             {c.cta && (
               <a className="cta" href="#details">
                 {c.cta}
               </a>
             )}
+            {c.id === 'intro' && <span className="hero-index">01 — THE COLLECTION</span>}
           </div>
         </section>
       ))}
