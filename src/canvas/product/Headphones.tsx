@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
 import { MathUtils, type Group } from 'three';
 import gsap from 'gsap';
 import { GLB_MOBILE_URL, GLB_URL, USE_GLB } from '../../config/quality';
@@ -11,6 +12,9 @@ import GlbHeadphones from './GlbHeadphones';
 import ModelErrorBoundary from './ModelErrorBoundary';
 import CalloutLayer from '../callouts/CalloutLayer';
 import ProductHotspots from './ProductHotspots';
+
+// Only the first product's GLB is eligible for preload; other catalogue models stay on demand.
+if (USE_GLB) useGLTF.preload(GLB_URL);
 import { useProduct } from '../../core/preferences/ProductContext';
 import { useProductVariant } from '../../core/preferences/VariantContext';
 

@@ -1,5 +1,5 @@
 /* Minimal same-origin app-shell cache. Version this name when the shell changes. */
-const CACHE = 'halo-story-shell-v3';
+const CACHE = 'halo-story-shell-v4';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/studio.hdr'];
 
 self.addEventListener('install', (event) => {

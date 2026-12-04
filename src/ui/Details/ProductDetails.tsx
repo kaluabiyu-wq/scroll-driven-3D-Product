@@ -1,6 +1,7 @@
 import { useProduct } from '../../core/preferences/ProductContext';
 import { getLaunchContent } from '../../config/content';
 import ProductComparison from '../Comparison/ProductComparison';
+import ResponsiveProductImage from '../media/ResponsiveProductImage';
 
 export default function ProductDetails() {
   const { product } = useProduct();
@@ -12,7 +13,7 @@ export default function ProductDetails() {
           <p className="eyebrow">Product reference</p>
           <h2 id="details-title">{product.name}</h2>
           <div className="product-reference-layout">
-            <img src={product.image} alt={`${product.name} supplied reference photograph`} />
+            <ResponsiveProductImage src={product.image} alt={`${product.name} supplied reference photograph`} sizes="(max-width: 700px) 90vw, 42vw" />
             <div>
               <p>{product.description}</p>
               <ul className="product-reference-facts">

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { hasWebGL } from './core/device/detect';
 import { useSmoothScroll } from './core/scroll/useSmoothScroll';
-import SceneCanvas from './canvas/SceneCanvas';
+const SceneCanvas = lazy(() => import('./canvas/SceneCanvas'));
 import Story from './ui/Story';
 import Header from './ui/Header';
 import Loader from './ui/Loader';
@@ -13,7 +13,9 @@ import { VariantProvider } from './core/preferences/VariantContext';
 import { ProductProvider } from './core/preferences/ProductContext';
 import ProductDock from './ui/ProductDock';
 import ColorSwitcher from './ui/ColorSwitcher/ColorSwitcher';
-import ProductDetails from './ui/Details/ProductDetails';
+const ProductDetails = lazy(() => import('./ui/Details/ProductDetails'));
+import DeferredMount from './ui/DeferredMount';
+import ProductSEO from './ui/ProductSEO';
 import ShareControls from './ui/ShareControls';
 import BackToTop from './ui/BackToTop';
 import NetworkStatus from './ui/NetworkStatus';
@@ -48,12 +50,12 @@ function FullExperience() {
   return (
     <>
       <main id="main-content">
-        <SceneCanvas />
+        <Suspense fallback={<div className="canvas-loading" aria-hidden="true" />}><SceneCanvas /></Suspense>
         <Header />
         <ProductDock />
         <ShareControls />
         <Story />
-        <ProductDetails />
+        <DeferredMount minHeight="64rem"><ProductDetails /></DeferredMount>
         <StickyBuyBar />
         <CartDrawer />
         <ProgressRail />
@@ -93,10 +95,11 @@ export default function App() {
     <CartProvider>
     <VariantProvider>
       <ThemeFrame>
+      <ProductSEO />
       <PWAInstallPrompt />
       {mode === 'full' ? (
         <ExperienceErrorBoundary><FullExperience /></ExperienceErrorBoundary>
-      ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /><ProductDetails /><StickyBuyBar /><CartDrawer /></div>}
+      ) : <div id="main-content"><StaticStory /><ProductDock interactive={false} /><DeferredMount minHeight="64rem"><ProductDetails /></DeferredMount><StickyBuyBar /><CartDrawer /></div>}
       </ThemeFrame>
     </VariantProvider>
     </CartProvider>

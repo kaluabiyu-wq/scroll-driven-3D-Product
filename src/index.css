@@ -1347,3 +1347,24 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .sticky-buy-bar__button { transition: none; }
 }
+
+
+/* Phase 4: accessible focus, stable lazy-section space and image rendering. */
+:where(button, a, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--product-accent, #8fe7d7);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #111820;
+}
+.deferred-placeholder { width: 100%; contain: layout paint; }
+.canvas-loading { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, var(--bg-glow), var(--bg) 72%); }
+picture { display: contents; }
+.product-dock__content picture, .sticky-buy-bar__product picture, .cart-line picture, .product-reference-layout picture { display: block; min-width: 0; }
+.product-dock__image, .sticky-buy-bar__product img, .cart-line picture img, .product-reference-layout picture img { display: block; max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.product-reference-layout picture { width: 100%; max-height: 34rem; overflow: hidden; border-radius: 1rem; background: rgba(255,255,255,.04); }
+.product-reference-layout picture img { width: 100%; max-height: 34rem; object-fit: contain; border-radius: 1rem; }
+@media (max-width: 700px) { .product-reference-layout picture, .product-reference-layout picture img { max-height: 22rem; } }

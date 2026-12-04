@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly CHECKOUT_URL?: string;
+  readonly VITE_SITE_URL?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

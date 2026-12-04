@@ -14,7 +14,7 @@ test('PWA manifest has a standalone app identity and root scope', () => {
 });
 
 test('service worker versions and cleans up its own cache namespace', () => {
-  assert.match(worker, /halo-story-shell-v3/);
+  assert.match(worker, /halo-story-shell-v4/);
   assert.match(worker, /url\.pathname\.startsWith\('\/products\/'\)/);
   assert.match(worker, /caches\.delete\(key\)/);
   assert.match(worker, /request\.mode === 'navigate'/);

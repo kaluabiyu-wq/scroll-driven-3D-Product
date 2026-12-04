@@ -16,6 +16,15 @@ export default function ARButton() {
     };
     void check(); return () => { active = false; };
   }, [product.id, product.model]);
+  useEffect(() => {
+    if (!supported) return;
+    if (document.querySelector('script[data-halo-model-viewer="true"]')) return;
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    script.dataset.haloModelViewer = 'true';
+    document.head.appendChild(script);
+  }, [supported]);
   if (!supported || !product.model) return null;
   return <model-viewer className="ar-viewer" src={product.model} ar ar-modes="webxr quick-look" camera-controls touch-action="pan-y" alt={`3D ${product.name} model`}><button slot="ar-button" className="ar-launch">View in AR</button></model-viewer>;
 }

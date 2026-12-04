@@ -200,3 +200,17 @@ CHECKOUT_URL=https://your-hosted-checkout.example
 Vite is configured to expose `CHECKOUT_URL` to client code. This is appropriate only for a public destination URL; never put API keys, payment secrets or private credentials in it. The cart Buy button redirects to that URL when configured. If it is unset, the cart displays a setup notice instead. This hook does not create a checkout session or pass cart line items to a provider; implement that through a trusted server/backend or provider integration before taking payments.
 
 Run `npm test`, `npm run check:assets`, `npm run build` and `npm run test:e2e` after installing dependencies. Replace all content placeholders and validate the hosted checkout flow before launch.
+
+## Phase 4: performance, accessibility and SEO
+
+- The WebGL scene and long-form product details are separate lazy-loaded chunks; the product details mount shortly before scrolling into view. The AR `model-viewer` library is requested only after the browser/device capability check succeeds.
+- Only the optional hero headphones GLB is eligible for preload, and only when `VITE_USE_GLB=true`. Other catalogue GLBs remain on-demand. The default procedural hero does not download an unused GLB.
+- Product photos have responsive AVIF and WebP derivatives with source-width-accurate `srcset` descriptors and the original JPG as a fallback. Regenerate them with `npm run images:generate` (requires Pillow with WebP and AVIF support).
+- Product-specific metadata and JSON-LD are updated when the selected product changes. Production builds also generate crawlable static landing documents at `/products/<product-id>/`, plus `public/sitemap.xml` and `public/robots.txt`.
+- Set `VITE_SITE_URL` to the real HTTPS origin before building/deploying. The default `https://example.com` value is a placeholder and must not be shipped unchanged.
+- `npm run build` generates the sitemap, type-checks, builds the app, then generates the eight static product SEO pages. The service-worker cache namespace is bumped when the app shell changes.
+- Visible focus indicators, semantic metadata, descriptive product-image alt text, and reduced-motion CSS safeguards are included. These are implementation improvements, not a substitute for a full WCAG audit.
+
+### Phase 4 release validation
+
+Run `npm ci`, `npm test`, `npm run check:assets`, `npm run check:parts` and `npm run build`. Then run Lighthouse against the deployed production build on a representative mobile profile. Targets are Performance >= 90, Accessibility 100 and Best Practices 100; no score is claimed until Lighthouse has actually been run. Also test keyboard/screen-reader flows, 360px and ultrawide layouts, product deep links, WebP/AVIF fallback, reduced motion, no-WebGL and the AR capability gates.

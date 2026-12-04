@@ -13,7 +13,10 @@ const ProductContext = createContext<ProductContextValue | null>(null);
 
 export function ProductProvider({ children }: { children: ReactNode }) {
   const [productId, setProductIdState] = useState(() => {
-    try { return getProduct(localStorage.getItem('halo-selected-product') ?? DEFAULT_PRODUCT_ID).id; }
+    try { const pathProduct = window.location.pathname.match(/^\/products\/([^/]+)\/?$/)?.[1];
+      const requested = pathProduct ?? new URLSearchParams(window.location.search).get('product');
+      try { return getProduct(requested ?? localStorage.getItem('halo-selected-product') ?? DEFAULT_PRODUCT_ID).id; }
+      catch { return DEFAULT_PRODUCT_ID; } }
     catch { return DEFAULT_PRODUCT_ID; }
   });
   const [interactionEnabled, setInteractionEnabled] = useState(false);
@@ -21,6 +24,14 @@ export function ProductProvider({ children }: { children: ReactNode }) {
     const next = getProduct(id).id;
     setProductIdState(next);
     setInteractionEnabled(false);
+    try {
+      const url = new URL(window.location.href);
+      if (url.pathname === '/' || /^\/products\/[^/]+\/?$/.test(url.pathname)) {
+        url.pathname = `/products/${next}/`;
+        url.searchParams.delete('product');
+      } else url.searchParams.set('product', next);
+      window.history.replaceState({}, '', url);
+    } catch { /* URL updates may be unavailable in embedded contexts. */ }
     try { localStorage.setItem('halo-selected-product', next); } catch { /* Storage may be disabled. */ }
   };
   const product = getProduct(productId);

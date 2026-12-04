@@ -4,6 +4,7 @@ import ColorSwitcher from './ColorSwitcher/ColorSwitcher';
 import { useCart } from '../core/preferences/CartContext';
 import { useProductVariant } from '../core/preferences/VariantContext';
 import ARButton from './ARButton';
+import ResponsiveProductImage from './media/ResponsiveProductImage';
 
 export default function ProductDock({ interactive = true }: { interactive?: boolean }) {
   const { product, productId, setProductId, interactionEnabled, setInteractionEnabled } = useProduct();
@@ -24,7 +25,7 @@ export default function ProductDock({ interactive = true }: { interactive?: bool
       <select id="product-select" value={productId} onChange={(event) => setProductId(event.target.value)}>
         {PRODUCTS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select>
-      <div key={product.id} className="product-dock__content"><img className="product-dock__image" src={product.image} alt={`${product.name} — supplied product photograph`} />
+      <div key={product.id} className="product-dock__content"><ResponsiveProductImage className="product-dock__image" src={product.image} alt={`${product.name} — supplied product photograph`} sizes="(max-width: 700px) 7rem, 10rem" loading="eager" fetchPriority="high" />
       <h2>{product.name}</h2>
       <p className="product-dock__tagline">{product.tagline}</p>
       <p className="product-dock__description">{product.description}</p>
