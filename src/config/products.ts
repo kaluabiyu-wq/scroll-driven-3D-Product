@@ -1,13 +1,28 @@
-import type { ProductVariant } from './variants';
-
-export type ProductHotspot = { id: string; label: string; detail: string; position: [number, number, number] };
+export type ProductVariant = {
+  id: string;
+  name: string;
+  shell: string;
+  accent: string;
+  foam: string;
+  metalness?: number;
+  roughness?: number;
+};
+export type ProductHotspot = {
+  id: string;
+  label: string;
+  detail: string;
+  position: [number, number, number];
+  /** False when this is a conceptual anchor rather than a named GLB node. */
+  meshNode?: boolean;
+};
+export type PartConfig = { name: string; dir: [number, number, number]; distance: number; delay: number };
 export type ProductExplodeTiming = { in: readonly [number, number]; out: readonly [number, number] };
 export type ProductCameraKey = { position: [number, number, number]; lookAt: [number, number, number] };
 export type ProductConfig = {
   id: string; name: string; tagline: string; description: string; price: number | null; priceIsPlaceholder?: boolean; currency: string;
   image: string; model: string; mobileModel?: string; scale: number; camera: [number, number, number];
   scrollTiming: { start: number; end: number }; rotationKeys: number[];
-  cameraPath?: ProductCameraKey[]; cameraFovKeys?: number[]; explodeTiming?: ProductExplodeTiming; explodeParts?: { name: string; dir: [number, number, number]; distance: number; delay: number }[];
+  cameraPath?: ProductCameraKey[]; cameraFovKeys?: number[]; explodeTiming?: ProductExplodeTiming; explodeParts?: PartConfig[];
   variants: ProductVariant[]; hotspots: ProductHotspot[]; specs: string[];
   story: Record<string, { title: string; text: string }>;
   modelNote?: string;
@@ -62,7 +77,7 @@ export const PRODUCTS: ProductConfig[] = [
     modelNote: 'The supplied photo is the real product reference; the existing scroll-driven headphone geometry remains procedural; a separate GLB companion is supplied for AR and low-tier viewing, not as an exact 3D scan.',
     hotspots: [
       { id: 'headband', label: 'Headband', detail: 'The supplied image shows the over-ear headband and connecting arms.', position: [0, 1.2, 0] },
-      { id: 'earcups', label: 'Ear cups', detail: 'The supplied image shows two cushioned ear cups.', position: [1.1, 0, 0.2] },
+      { id: 'earcups', meshNode: false, label: 'Ear cups', detail: 'The supplied image shows two cushioned ear cups.', position: [1.1, 0, 0.2] },
     ],
     story: sharedStory('Headphones', 'Over-ear form', 'Ear cup details', 'Headband and ear cups', 'Everyday listening', 'Product overview'),
     specs: ['Over-ear headphone design', 'Padded ear cups visible', 'Light-colored finish shown'],

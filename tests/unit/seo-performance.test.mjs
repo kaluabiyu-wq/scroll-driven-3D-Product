@@ -20,7 +20,10 @@ test('SEO metadata is selected-product aware and emits Product JSON-LD without p
   assert.match(seo, /application\/ld\+json/);
   assert.match(seo, /@type': 'Product'/);
   assert.match(seo, /!product\.priceIsPlaceholder/);
-  assert.match(read('../../scripts/generate-seo-pages.mjs'), /dist\/products\/\$\{product\.id\}\/index\.html/);
+  const generator = read('../../scripts/generate-seo.mjs');
+  assert.match(generator, /dist\/products\/\$\{product\.id\}\/index\.html/);
+  assert.match(generator, /--sitemap/);
+  assert.match(generator, /--pages/);
   assert.match(read('../../src/core/preferences/ProductContext.tsx'), /window\.location\.pathname\.match/);
 });
 
@@ -61,7 +64,8 @@ test('AR model-viewer script is loaded only after device support is detected', (
 });
 
 test('focus visibility and reduced-motion safeguards are present', () => {
-  const css = read('../../src/index.css');
+  const css = ['tokens', 'layout', 'layout-utilities', 'layout-accessibility', 'hero', 'dock', 'dock-catalog', 'cart', 'details', 'comparison', 'motion', 'motion-accessibility']
+    .map((name) => read(`../../src/styles/${name}.css`)).join('\\n');
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });

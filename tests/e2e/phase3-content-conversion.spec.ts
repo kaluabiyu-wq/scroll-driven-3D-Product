@@ -24,5 +24,5 @@ test('cart Buy action explains missing checkout configuration', async ({ page })
   await page.locator('.sticky-buy-bar').getByRole('button', { name: /add to cart/i }).click();
   await page.getByRole('button', { name: /open cart/i }).click();
   await page.getByRole('button', { name: /^buy/i }).click();
-  await expect(page.getByRole('status')).toContainText(/set CHECKOUT_URL/i);
+  await expect(page.getByRole('status')).toContainText(/Checkout is not configured\. Set CHECKOUT_URL/i);
 });

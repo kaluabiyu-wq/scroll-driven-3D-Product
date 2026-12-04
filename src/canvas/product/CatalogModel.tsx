@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
-import { Color, MathUtils, type Group, type Mesh } from 'three';
+import { Color, type Group, type Mesh } from 'three';
 import { KTX2Loader } from 'three-stdlib';
 import gsap from 'gsap';
 import { useProduct } from '../../core/preferences/ProductContext';
 import { useProductVariant } from '../../core/preferences/VariantContext';
 import { useQualitySettings } from '../../core/preferences/QualityContext';
-import { scrollState } from '../../core/scroll/scrollState';
-import { clamp01, sampleKeys } from '../../animation/math';
 import ProductHotspots from './ProductHotspots';
 import ProceduralCatalogProduct from './ProceduralCatalogProduct';
 import { useExplode } from './useExplode';
+import { useProductMotion } from './useProductMotion';
 
 function LoadedCatalogModel({ url }: { url: string }) {
   const gl = useThree((state) => state.gl);
@@ -59,46 +58,13 @@ function LoadedCatalogModel({ url }: { url: string }) {
 
 export default function CatalogModel() {
   const root = useRef<Group>(null!);
-  const { product, interactionEnabled } = useProduct();
-  const { variant } = useProductVariant();
+  const { product } = useProduct();
   const { quality } = useQualitySettings();
   const modelUrl = quality.tier === 'low' && product.mobileModel ? product.mobileModel : product.model;
+
   useExplode(root, modelUrl, product.explodeParts ?? [], product.explodeTiming);
+  useProductMotion(root, product.scale);
 
-  // Assemble the object into place on mount/product change; finish changes get a restrained scale pulse.
-  useEffect(() => {
-    if (!root.current) return;
-    const targetScale = product.scale;
-    const timeline = gsap.timeline();
-    root.current.scale.setScalar(targetScale * 0.72);
-    root.current.position.y = -0.22;
-    timeline.to(root.current.scale, { x: targetScale, y: targetScale, z: targetScale, duration: 1.05, ease: 'expo.out' }, 0);
-    timeline.to(root.current.position, { y: 0, duration: 1.05, ease: 'power3.out' }, 0);
-    timeline.fromTo(root.current.rotation, { x: -0.16 }, { x: 0, duration: 1.1, ease: 'power2.out' }, 0);
-    return () => { timeline.kill(); };
-  }, [product.id, product.scale]);
-
-  const previousVariant = useRef(variant.id);
-  useEffect(() => {
-    if (previousVariant.current === variant.id) return;
-    previousVariant.current = variant.id;
-    if (!root.current) return;
-    const pulse = gsap.timeline();
-    pulse.to(root.current.scale, { x: product.scale * 1.025, y: product.scale * 1.025, z: product.scale * 1.025, duration: 0.22, ease: 'power2.out' })
-      .to(root.current.scale, { x: product.scale, y: product.scale, z: product.scale, duration: 0.48, ease: 'elastic.out(1, 0.55)' });
-    return () => { pulse.kill(); };
-  }, [variant.id]);
-
-  const interactionDamp = useRef(0);
-  useFrame(({ clock }, delta) => {
-    if (!root.current) return;
-    const p = clamp01((scrollState.current - product.scrollTiming.start) / (product.scrollTiming.end - product.scrollTiming.start));
-    const baseRotation = sampleKeys(product.rotationKeys, p);
-    interactionDamp.current = MathUtils.damp(interactionDamp.current, interactionEnabled ? 0 : 1, 2.4, delta);
-    root.current.rotation.y = MathUtils.damp(root.current.rotation.y, baseRotation + Math.sin(clock.elapsedTime * 0.16) * 0.055 * interactionDamp.current, 3.2, delta);
-    const float = quality.tier === 'low' ? 0.012 : 0.026;
-    root.current.position.y = MathUtils.damp(root.current.position.y, Math.sin(clock.elapsedTime * 0.52) * float, 2.4, delta);
-  });
   return (
     <group ref={root}>
       {modelUrl ? <LoadedCatalogModel url={modelUrl} /> : <ProceduralCatalogProduct />}

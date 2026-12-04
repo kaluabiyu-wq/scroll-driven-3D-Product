@@ -3,7 +3,6 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { Quaternion, Vector3 } from 'three';
 import type { Group, Mesh } from 'three';
-import { PARTS } from '../../config/parts';
 import { EXPLODE } from '../../config/timeline';
 import { remap } from '../../animation/math';
 import { explodeAmount, partAmount } from '../../animation/explode';
@@ -38,7 +37,7 @@ export default function CalloutLayer() {
   useFrame(() => {
     const progress = scrollState.current;
     const timing = product.explodeTiming ?? EXPLODE;
-    const configuredParts = product.explodeParts ?? PARTS;
+    const configuredParts = product.explodeParts ?? [];
     const open = remap(progress, timing.in[0], timing.in[1]);
     const close = remap(progress, timing.out[0], timing.out[1]);
     if (root.current) root.current.visible = open > 0.12 && close < 0.9;

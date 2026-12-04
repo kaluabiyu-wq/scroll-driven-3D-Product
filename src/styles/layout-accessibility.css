@@ -1,0 +1,68 @@
+/* Runtime safety fallback: keep the story accessible if the 3D tree throws. */
+.runtime-fallback {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 5vw;
+  color: var(--text);
+  background: #252c36;
+  text-align: center;
+}
+.runtime-fallback p { margin: 0; }
+.runtime-fallback button {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: .65rem 1rem;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.runtime-fallback button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Install prompt appears only when the browser confirms installability. */
+.pwa-install {
+  position: fixed;
+  z-index: 30;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--white-16);
+  border-radius: 1rem;
+  background: #202630;
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.3);
+}
+.pwa-install strong { font-family: var(--font-display); }
+.pwa-install p { margin: .25rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.pwa-install button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: .65rem .9rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pwa-install .pwa-install-dismiss { padding: .3rem .55rem; background: transparent; color: var(--text); font-size: 1.25rem; }
+.pwa-install button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .pwa-install { left: 1rem; right: 1rem; width: auto; gap: .5rem; }
+  .pwa-install p { max-width: 13rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+

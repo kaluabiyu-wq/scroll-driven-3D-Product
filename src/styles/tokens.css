@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {
+  --bg: #15181e;
+  --bg-glow: #232833;
+  --text: #f2f3f5;
+  --muted: #a3aab6;
+  --accent: #7fe3d1;
+  --on-accent: #0c1f1b;
+  --white-035: rgba(255,255,255,.035);
+  --white-13: rgba(255,255,255,.13);
+  --white-16: rgba(255,255,255,.16);
+  --white-20: rgba(255,255,255,.2);
+  --black-20: rgba(0,0,0,.2);
+  --shadow-panel: 0 12px 40px var(--black-20);
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+

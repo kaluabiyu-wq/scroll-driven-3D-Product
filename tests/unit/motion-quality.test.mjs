@@ -18,10 +18,13 @@ test('high-quality post stack includes bloom, depth of field and vignette', () =
 });
 
 test('catalogue models include staged GSAP assembly and interaction-damped idle motion', () => {
-  const model = read('src/canvas/product/CatalogModel.tsx');
-  assert.match(model, /expo\.out/);
-  assert.match(model, /interactionEnabled \? 0 : 1/);
-  assert.match(model, /Math\.sin\(clock\.elapsedTime \* 0\.16\)/);
+  const motion = read('src/canvas/product/useProductMotion.ts');
+  assert.match(motion, /expo\.out/);
+  assert.match(motion, /interactionEnabled \? 0 : 1/);
+  assert.match(motion, /Math\.sin\(clock\.elapsedTime \* 0\.16\)/);
+  for (const renderer of ['Headphones.tsx', 'CatalogModel.tsx']) {
+    assert.match(read(`src/canvas/product/${renderer}`), /useProductMotion/);
+  }
 });
 
 test('desktop magnetic interactions opt out for reduced motion and coarse pointers', () => {

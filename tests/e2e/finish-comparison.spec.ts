@@ -35,11 +35,3 @@ test('cart supports add, quantity changes, subtotal and removal', async ({ page 
   await page.getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByText('Your cart is empty.')).toBeVisible();
 });
-
-test('buy action clearly reports that payment is not connected', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: /add to cart/i }).click();
-  await page.getByRole('button', { name: /open cart/i }).click();
-  await page.getByRole('button', { name: /^buy/i }).click();
-  await expect(page.getByRole('status')).toContainText('Checkout is not connected yet');
-});

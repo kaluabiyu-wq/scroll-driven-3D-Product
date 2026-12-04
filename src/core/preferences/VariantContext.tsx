@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { ProductVariant } from '../../config/variants';
+import type { ProductVariant } from '../../config/products';
 import { useProduct } from './ProductContext';
 
 type VariantContextValue = { variant: ProductVariant; setVariant: (id: string) => void };

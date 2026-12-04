@@ -1,17 +1,15 @@
 import { useMemo, useState } from 'react';
-import { PRODUCT_VARIANTS } from '../../config/variants';
+import { useProduct } from '../../core/preferences/ProductContext';
 import { useProductVariant } from '../../core/preferences/VariantContext';
 
 export default function ProductComparison() {
+  const { product } = useProduct();
   const { variant: selectedVariant } = useProductVariant();
-  const [comparisonId, setComparisonId] = useState(() =>
-    PRODUCT_VARIANTS.find((item) => item.id !== PRODUCT_VARIANTS[0].id)?.id ?? PRODUCT_VARIANTS[0].id,
-  );
-
   const alternatives = useMemo(
-    () => PRODUCT_VARIANTS.filter((item) => item.id !== selectedVariant.id),
-    [selectedVariant.id],
+    () => product.variants.filter((item) => item.id !== selectedVariant.id),
+    [product.variants, selectedVariant.id],
   );
+  const [comparisonId, setComparisonId] = useState('');
   const comparison = alternatives.find((item) => item.id === comparisonId) ?? alternatives[0] ?? selectedVariant;
 
   const finishes = [
@@ -25,7 +23,7 @@ export default function ProductComparison() {
       <div className="comparison-heading">
         <p className="eyebrow">Find your finish</p>
         <h3 id="comparison-title">Compare the colours.</h3>
-        <p>Compare the finish currently selected for the 3D product with another Halo H1 colourway.</p>
+        <p>Compare the selected finish with another finish available for this product.</p>
       </div>
       <label className="comparison-select-label" htmlFor="comparison-finish">Compare against</label>
       <select

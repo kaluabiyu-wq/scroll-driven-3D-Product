@@ -1,3 +1,5 @@
+import { PRODUCTS } from './products.ts';
+
 /**
  * Owner-editable launch content.
  * Replace every placeholder with approved, verified product information before launch.
@@ -39,15 +41,8 @@ const makeContent = (name: string): LaunchContent => ({
   ],
 });
 
-export const launchContent: Record<string, LaunchContent> = {
-  'halo-h1': makeContent('Headphones'),
-  'aero-earbuds': makeContent('Earbuds'),
-  'sonora-speaker': makeContent('Speaker'),
-  'power-bank': makeContent('Power Bank'),
-  'usb-charger': makeContent('USB Charger'),
-  'pulse-watch': makeContent('Smartwatch'),
-  'usb-drive': makeContent('USB Drive'),
-  'usb-cables': makeContent('USB Cables'),
-};
+export const launchContent: Record<string, LaunchContent> = Object.fromEntries(
+  PRODUCTS.map((product) => [product.id, makeContent(product.name)]),
+);
 
 export const getLaunchContent = (productId: string) => launchContent[productId] ?? launchContent['halo-h1'];

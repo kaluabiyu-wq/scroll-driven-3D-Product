@@ -3,10 +3,8 @@ import type { RefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Vector3 } from 'three';
 import type { Object3D } from 'three';
-import { PARTS } from '../../config/parts';
 import { EXPLODE } from '../../config/timeline';
-import type { ProductExplodeTiming } from '../../config/products';
-import type { PartConfig } from '../../config/parts';
+import type { PartConfig, ProductExplodeTiming } from '../../config/products';
 import { explodeAmount, partAmount } from '../../animation/explode';
 import { scrollState } from '../../core/scroll/scrollState';
 
@@ -22,7 +20,7 @@ type Item = { obj: Object3D; origin: Vector3; dir: Vector3; cfg: PartConfig };
 export function useExplode(
   root: RefObject<Object3D | null>,
   ready: unknown,
-  parts: readonly PartConfig[] = PARTS,
+  parts: readonly PartConfig[] = [],
   timing: ProductExplodeTiming = EXPLODE,
 ) {
   const items = useRef<Item[]>([]);

@@ -1,14 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { PRODUCTS } from '../../src/config/products.ts';
+import { launchContent } from '../../src/config/content.ts';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 test('launch content centralizes editable placeholder copy for all eight products', () => {
   const content = read('../../src/config/content.ts');
-  for (const id of ['halo-h1', 'aero-earbuds', 'sonora-speaker', 'power-bank', 'usb-charger', 'pulse-watch', 'usb-drive', 'usb-cables']) {
-    assert.match(content, new RegExp(`['"]${id}['"]\\s*:`));
+  assert.deepEqual(Object.keys(launchContent), PRODUCTS.map((product) => product.id));
+  for (const product of PRODUCTS) {
+    assert.equal(launchContent[product.id].specs[0].value, product.name);
   }
+  assert.match(content, /PRODUCTS\.map\(\(product\) => \[product\.id, makeContent\(product\.name\)\]\)/);
   for (const section of ['specs:', 'features:', 'inTheBox:', 'faq:', 'testimonials:']) assert.ok(content.includes(section));
   assert.match(content, /Placeholder customer/);
   assert.match(content, /not real customer reviews|not publish this placeholder/i);
